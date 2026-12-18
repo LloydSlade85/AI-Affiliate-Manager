@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { usePrefs } from '../prefs'
-import { CardFace, TgShell } from '../components/frames'
+import { CardFace, StaffChannel, TgShell } from '../components/frames'
+import { GuardChat, GUARD_SCENES, useScene } from './GuardScenes'
 import { Scenario } from '../components/Scenario'
 import { Btn, Pill, SampleChip, TextArea } from '../components/ui'
 
@@ -23,10 +24,19 @@ export function Flow3() {
   const [rows, setRows] = useState(DRAFTS.map((d) => ({ ...d, decision: '' as '' | 'approved' | 'skipped', edit: false, text: d.text })))
   const [reply, setReply] = useState<string | null>(null)
   const { openFlow } = usePrefs()
+  const [scene, setScene] = useScene([15])
   return (
     <Scenario id="3">
+      {scene ? (
+        <div className="space-y-2 p-3">
+          <GuardChat scene={GUARD_SCENES.find((s) => s.n === scene)!} />
+          <Btn onClick={() => setScene(null)}>Back to outreach</Btn>
+        </div>
+      ) : (
       <div className="space-y-3 p-3">
-        <CardFace eyebrow="Internal · AM batch" title="Warm outreach to known and dormant partners">
+        <Btn onClick={() => setScene(15)}>Test 15 · brand cannot be named</Btn>
+        <StaffChannel>
+        <CardFace eyebrow="Internal · Teams and Telegram" title="Warm outreach to known and dormant partners">
           <SampleChip />
           <p>No cold pitches. No rates. GEOs shown as stored.</p>
           {rows.map((row) => (
@@ -42,6 +52,7 @@ export function Flow3() {
             </div>
           ))}
         </CardFace>
+        </StaffChannel>
         {reply && (
           <TgShell name={reply} kind="Reply routes into pre-filled intake">
             <div className="rounded-2xl bg-white p-3 text-sm text-[#1d2a32] dark:bg-[#172026] dark:text-[#e7eef2]">
@@ -55,6 +66,7 @@ export function Flow3() {
           </TgShell>
         )}
       </div>
+      )}
     </Scenario>
   )
 }

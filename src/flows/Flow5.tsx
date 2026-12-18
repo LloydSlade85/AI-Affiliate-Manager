@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Bubble, CardFace, TgShell } from '../components/frames'
 import { Scenario } from '../components/Scenario'
 import { Btn, DraftBar, KeyVal, Pill } from '../components/ui'
+import { GuardChat, GUARD_SCENES, useScene } from './GuardScenes'
 
 type DraftState = 'draft' | 'approved' | 'edited' | 'skipped'
 
@@ -10,10 +11,23 @@ export function Flow5() {
   const [drafts, setDrafts] = useState<Record<string, DraftState>>({})
   const [terms, setTerms] = useState('')
   const [lowerFee, setLowerFee] = useState(false)
+  const [scene, setScene] = useScene([5, 6])
   const set = (id: string, state: DraftState) => setDrafts((d) => ({ ...d, [id]: state }))
   return (
     <Scenario id="5">
-      <TgShell name="Nora Berg · NorthSea Reviews" kind="Affiliate chat · SpinVault sample · EUR">
+      {!scene && (
+        <div className="flex flex-wrap gap-2 p-3">
+          <Btn onClick={() => setScene(5)}>Test 5 · 50% upfront</Btn>
+          <Btn onClick={() => setScene(6)}>Test 6 · no offer range</Btn>
+        </div>
+      )}
+      {scene ? (
+        <div className="space-y-2 p-3">
+          <GuardChat scene={GUARD_SCENES.find((s) => s.n === scene)!} />
+          <Btn onClick={() => setScene(null)}>Back to negotiation</Btn>
+        </div>
+      ) : null}
+      {!scene && <TgShell name="Nora Berg · NorthSea Reviews" kind="Affiliate chat · SpinVault sample · EUR">
         <Bubble side="in" who="Nora">Can we do EUR 180 CPA on Germany, with a EUR 20 baseline?</Bubble>
         <Bubble side="out" who="AI Affiliate Manager">
           For SpinVault (sample) in Germany I can put forward EUR 180 CPA, inside the EUR 160–200 opening range, with 35% RevShare. The welcome bonus minimum is EUR 20, so I’d ask for a EUR 21 baseline. EUR 20 is still a normal baseline if you need to stay there.
@@ -60,7 +74,7 @@ export function Flow5() {
           {lowerFee && <p>Asked for a lower first-month test fee, tied to a named position. Most affiliates will not lower a flat fee. The business case covers that refusal. Nothing is agreed yet.</p>}
           {terms && <Pill tone="good">{terms}</Pill>}
         </CardFace>
-      </TgShell>
+      </TgShell>}
     </Scenario>
   )
 }

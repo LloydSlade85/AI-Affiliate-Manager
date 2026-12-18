@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CardFace } from '../components/frames'
+import { CardFace, StaffChannel } from '../components/frames'
 import { Scenario } from '../components/Scenario'
 import { Btn, Pill, SampleChip, TextArea } from '../components/ui'
 
@@ -24,7 +24,8 @@ export function Flow13() {
       <div className="space-y-3 p-3">
         <div className="flex flex-wrap gap-2">{ROLES.map((r) => <Btn key={r} tone="choice" selected={role === r} onClick={() => setRole(r)}>{r}</Btn>)}</div>
         <div className="grid gap-2">{PROMPTS.map((p) => <Btn key={p.id} tone="choice" selected={prompt === p.id} onClick={() => setPrompt(p.id)}>{p.label}</Btn>)}</div>
-        <CardFace eyebrow={`Copilot · ${role}`} title="Draft only · nothing is sent">
+        <StaffChannel>
+        <CardFace eyebrow={`Copilot · ${role} · Teams and Telegram`} title="Draft only · nothing is sent">
           <SampleChip />
           {role === 'CEO' && <Pill tone="warn">Read-only oversight. Approve is not available.</Pill>}
           {role === 'Finance' && prompt !== 'gates' && <p>Finance sees billing threads, not another brand’s deal book. Ask Holly’s scope about invoices instead.</p>}
@@ -54,6 +55,7 @@ export function Flow13() {
           {act && <Pill tone="good">{act}</Pill>}
           {(readOnly || blocked) && <Pill>Controls stay off for this role.</Pill>}
         </CardFace>
+        </StaffChannel>
       </div>
     </Scenario>
   )

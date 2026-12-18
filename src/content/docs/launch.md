@@ -1,6 +1,6 @@
 # Launch plan — pre-OS
 
-The AI Affiliate Manager launches before Aff-Starter OS and must be live by 24 Dec 2026. It runs on DialogBrain. Client brands talk to it in one Telegram group per brand, and the internal team works with it on Telegram. Until Aff-Starter OS is live (target: first week of January 2027), it uses a database on AWS, and it connects to Aff-Starter OS when the OS is live.
+The AI Affiliate Manager launches before Aff-Starter OS and must be live by 24 Dec 2026. It runs on DialogBrain. Client brands talk to it in one Telegram group per brand and in Microsoft Teams, and the internal team works with it on Telegram and in Teams. Until Aff-Starter OS is live (target: first week of January 2027), it uses a database on AWS, and it connects to Aff-Starter OS when the OS is live.
 
 Items marked [TBC with Denys] are not confirmed in the DialogBrain docs.
 
@@ -22,6 +22,10 @@ Items marked [TBC with Denys] are not confirmed in the DialogBrain docs.
 - Whether the AI account or bot must be a group admin to see every message in a group: [TBC with Denys].
 - Triggers can be limited to groups: incoming_message conditions include "context_types: ["dm","group","channel","livechat"]" and "group_mode: "mentions_only" or "questions"".
 - Telegram group topics: not covered in the docs read. [TBC with Denys].
+
+## 1a. Microsoft Teams
+
+Teams is a launch channel together with Telegram. Affiliates, brand conversations, and the internal team use it. The same drafts, cards and approval rules apply. How the Teams tenant is connected in DialogBrain is [TBC].
 
 ## 2. Proposed AWS database design
 

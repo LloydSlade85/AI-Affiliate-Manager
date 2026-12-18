@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { usePrefs } from '../prefs'
 import { cx } from './ui'
 
@@ -63,6 +64,43 @@ export function TgShell({
         </div>
       </div>
       <div className="flex-1 space-y-3 bg-[#e8eef2] p-3 text-[#19384c] dark:bg-[#0f2230] dark:text-[#fbfbfa]">{children}</div>
+    </div>
+  )
+}
+
+export function TeamsShell({
+  name,
+  kind,
+  children,
+}: {
+  name: string
+  kind: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex min-h-[280px] flex-col">
+      <div className="flex items-center gap-3 border-b border-black/10 bg-[#13293a] px-3 py-3 text-white">
+        <div className="grid h-9 w-9 place-items-center rounded-md bg-[#18aeae] text-sm font-semibold text-[#13293a]">{name.slice(0, 1)}</div>
+        <div className="min-w-0">
+          <div className="truncate text-sm font-semibold">{name}</div>
+          <div className="truncate text-[11px] text-[#78d2d5]">Microsoft Teams · {kind}</div>
+        </div>
+      </div>
+      <div className="flex-1 space-y-3 bg-[#f4f7f8] p-3 text-[#19384c] dark:bg-[#0f2230] dark:text-[#fbfbfa]">{children}</div>
+    </div>
+  )
+}
+
+export function StaffChannel({ children }: { children: React.ReactNode }) {
+  const [channel, setChannel] = useState<'Teams' | 'Telegram'>('Teams')
+  const Shell = channel === 'Teams' ? TeamsShell : TgShell
+  return (
+    <div className="space-y-2">
+      <div className="flex gap-2">
+        <button type="button" className={`rounded-full border px-3 py-1 text-xs ${channel === 'Teams' ? 'border-[#18aeae] bg-[#18aeae]/15' : 'border-[var(--line)]'}`} onClick={() => setChannel('Teams')}>Teams</button>
+        <button type="button" className={`rounded-full border px-3 py-1 text-xs ${channel === 'Telegram' ? 'border-[#18aeae] bg-[#18aeae]/15' : 'border-[var(--line)]'}`} onClick={() => setChannel('Telegram')}>Telegram</button>
+      </div>
+      <Shell name="Aff-Starter internal" kind="Internal team">{children}</Shell>
     </div>
   )
 }

@@ -4,7 +4,7 @@ import { Scenario } from '../components/Scenario'
 import { Btn, Pill, TextArea } from '../components/ui'
 
 const GAPS = [
-  { id: 'io', q: 'Is a signed email IO still required after an approval is recorded?', n: 6, flow: 'J7 go-live', draft: 'Until this is answered, say a person will follow up. Do not invent an IO rule.' },
+  { id: 'io', q: 'Is a signed email IO still required after an approval is recorded?', n: 6, flow: 'J7 go-live', draft: 'A person will follow up. Whether a signed email IO is still required is [TBC].' },
   { id: 'history', q: 'How many years has Aff-Starter operated, and how many brands have been scaled?', n: 4, flow: 'J1 first reply', draft: 'Do not use history claims until a person adds them to the knowledge base.' },
   { id: 'twitch', q: 'Can this sample brand be promoted on Twitch?', n: 3, flow: 'J3 matching', draft: 'Answer only from the brand profile and KB 15. If the profile is silent, hand to the AM.' },
 ]

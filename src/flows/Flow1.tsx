@@ -188,7 +188,7 @@ export function Flow1() {
       )}
       {step === 3 && <GeoPicker selection={f.geo} onChange={(geo) => patch({ geo })} />}
       {step === 4 && <StepTraffic f={f} patch={patch} />}
-      {step === 5 && <StepLimits f={f} patch={patch} cur={cur} />}
+      {step === 5 && <StepLimits f={f} patch={patch} cur={cur} only={chatPart} />}
       {step === 6 && (
         <RegionStep f={f} cur={cur} card={card} onCard={(c) => patch({ cards: f.cards.map((x) => x.id === c.id ? c : x) })} onIndex={(cardIndex) => patch({ cardIndex })} onCards={(cards, cardIndex) => patch({ cards, cardIndex })} />
       )}
@@ -201,7 +201,8 @@ export function Flow1() {
   )
 
   const advance = () => {
-    if (f.surface === 'chat' && step === 2 && chatPart < chatFields.length - 1) {
+    const parts = step === 2 ? chatFields.length : step === 5 ? 7 : 1
+    if (f.surface === 'chat' && chatPart < parts - 1) {
       setChatPart((n) => n + 1)
       return
     }
@@ -346,24 +347,25 @@ function StepTraffic({ f, patch }: { f: Form; patch: (p: Partial<Form>) => void 
   )
 }
 
-function StepLimits({ f, patch, cur }: { f: Form; patch: (p: Partial<Form>) => void; cur: string }) {
+function StepLimits({ f, patch, cur, only }: { f: Form; patch: (p: Partial<Form>) => void; cur: string; only?: number }) {
+  const show = (i: number) => only === undefined || only === i
   return (
     <div className="space-y-4">
-      <Block title="Max RevShare %">
+      {show(0) && <Block title="Max RevShare %">
         <ChoiceGrid columns={3} options={[...Array.from({ length: 8 }, (_, i) => 25 + i * 5).map((n) => ({ id: String(n), label: `${n}%` })), { id: 'custom', label: 'Custom' }]} value={f.revshare.startsWith('custom') ? 'custom' : f.revshare} onChange={(id) => patch({ revshare: id === 'custom' ? 'custom:' : id })} />
         {f.revshare.startsWith('custom') && <CustomAmount currency="%" onSubmit={(n) => patch({ revshare: `custom:${n}` })} />}
-      </Block>
-      <Block title="Hybrid approval mode">
+      </Block>}
+      {show(1) && <Block title="Hybrid approval mode">
         <ChoiceGrid options={HYBRID} value={f.hybrid} onChange={(hybrid) => patch({ hybrid })} />
-      </Block>
-      <Block title={`Monthly affiliate spend limit (${cur})`}>
+      </Block>}
+      {show(2) && <Block title={`Monthly affiliate spend limit (${cur})`}>
         <TextInput value={f.spend} inputMode="decimal" placeholder={`Amount in ${cur}`} onChange={(e) => patch({ spend: e.target.value })} />
-      </Block>
-      <Block title={`Flat / exposure fee monthly budget (${cur})`}>
+      </Block>}
+      {show(3) && <Block title={`Flat / exposure fee monthly budget (${cur})`}>
         <YesNo value={f.flat} onChange={(flat) => patch({ flat })} />
         {f.flat === 'yes' && <TextInput value={f.flatAmount} placeholder={`Monthly budget in ${cur}`} onChange={(e) => patch({ flatAmount: e.target.value })} />}
-      </Block>
-      <Block title={`One-time listing fee budget (${cur})`}>
+      </Block>}
+      {show(4) && <Block title={`One-time listing fee budget (${cur})`}>
         <YesNo value={f.listing} onChange={(listing) => patch({ listing })} />
         {f.listing === 'yes' && (
           <div className="space-y-2">
@@ -372,15 +374,15 @@ function StepLimits({ f, patch, cur }: { f: Form; patch: (p: Partial<Form>) => v
             <label className="block text-xs text-[var(--muted)]">Period<TextInput value={f.period} onChange={(e) => patch({ period: e.target.value })} /></label>
           </div>
         )}
-      </Block>
-      <Block title={`Welcome bonus minimum deposit (${cur})`}>
+      </Block>}
+      {show(5) && <Block title={`Welcome bonus minimum deposit (${cur})`}>
         <ChoiceGrid options={['10', '15', '20', '25', '50'].map((id) => ({ id, label: `${cur} ${id}` }))} value={['10', '15', '20', '25', '50'].includes(f.welcome) ? f.welcome : undefined} onChange={(welcome) => patch({ welcome })} />
         <CustomAmount currency={cur} onSubmit={(n) => patch({ welcome: String(n) })} />
-      </Block>
-      <Block title="Payout cycle">
+      </Block>}
+      {show(6) && <Block title="Payout cycle">
         <ChoiceGrid options={PAYOUT.map((id) => ({ id, label: id }))} value={f.payout} onChange={(payout) => patch({ payout })} />
         <TextInput placeholder="Or write a cycle" onChange={(e) => patch({ payout: e.target.value })} />
-      </Block>
+      </Block>}
     </div>
   )
 }

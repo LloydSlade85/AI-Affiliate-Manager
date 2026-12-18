@@ -10,14 +10,14 @@ export const NOTES: Record<string, FlowNotes> = {
   S: {
     trigger: [
       'The agent launches before Aff-Starter OS and has to work on its own.',
-      'DialogBrain is the conversation layer. Telegram is the launch channel. Records sit in the launch database on AWS.',
+      'DialogBrain is the conversation layer. Telegram and Teams are the launch channels. Records sit in the launch database on AWS.',
     ],
     audience: [
       'Denys uses this to see the setup. Brands and affiliates do not see this card.',
       'Lloyd is read-only. He is not an approver.',
     ],
     gates: [
-      'Teams is not a launch channel in the specification. Whether it is added later is [TBC].',
+      'Teams is a launch channel with Telegram. How the Teams tenant is connected in DialogBrain is [TBC].',
       'D2, D14, D15, D20, D26 and D27–D30 stay open. Field mapping at the switch is [TBC].',
     ],
     links: [

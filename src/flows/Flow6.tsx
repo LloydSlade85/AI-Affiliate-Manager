@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { breakEvenFtds, explainSum, valueNeeded } from '../data/breakEven'
-import { CardFace, TgShell } from '../components/frames'
+import { CardFace, StaffChannel, TgShell } from '../components/frames'
+import { GuardChat, GUARD_SCENES, useScene } from './GuardScenes'
 import { Scenario } from '../components/Scenario'
 import { Btn, PendingBlock, Pill, SampleChip, TextArea, TextInput } from '../components/ui'
 
@@ -17,6 +18,7 @@ export function Flow6() {
   const [change, setChange] = useState('')
   const [whoDecides, setWhoDecides] = useState<'brand' | 'lead'>('brand')
   const [textReply, setTextReply] = useState('')
+  const [scene, setScene] = useScene([8])
   const [open, setOpen] = useState(false)
   const currency = 'EUR'
   const mid = Math.round((low + high) / 2)
@@ -28,7 +30,14 @@ export function Flow6() {
 
   return (
     <Scenario id="6">
-      <div className="space-y-3 p-3">
+      {scene ? (
+        <div className="space-y-2 p-3">
+          <GuardChat scene={GUARD_SCENES.find((s) => s.n === scene)!} />
+          <Btn onClick={() => setScene(null)}>Back to the proposal</Btn>
+        </div>
+      ) : null}
+      {!scene && <div className="space-y-3 p-3">
+        <Btn onClick={() => setScene(8)}>Test 8 · fixed fee, no FTD estimate</Btn>
         <div className="grid gap-2 sm:grid-cols-3">
           <Num label="CPA" value={cpa} set={setCpa} />
           <Num label="RevShare %" value={rs} set={setRs} />
@@ -91,7 +100,8 @@ export function Flow6() {
             <PendingBlock items={['Sweden country page not confirmed', ltvMode === 'pending' ? 'DACH SEO player value pending per deal' : ''].filter(Boolean)} />
           </CardFace>
         </TgShell>
-        <CardFace eyebrow="Internal · AM only" title="Business Case Card">
+        <StaffChannel>
+        <CardFace eyebrow="Internal · Teams and Telegram" title="Business Case Card">
           <SampleChip />
           <p><b>Deal.</b> NorthSea Reviews, SEO, DACH. {currency} {cpa} CPA, {rs}% RevShare, EUR 20 baseline, {currency} {fee.toLocaleString('en-GB')} listing fee at rank 3. {low}–{high} FTDs. 1-month test.</p>
           <p><b>Verdict.</b> Proceed as a test (with changes): 1 month at {currency} {testFee.toLocaleString('en-GB')}, tied to rank 3, pay only for confirmed markets.</p>
@@ -116,7 +126,8 @@ export function Flow6() {
           )}
           <PendingBlock items={['Sweden country page not confirmed', ltvMode === 'pending' ? 'Player value pending per deal' : 'Stats are sample data in this walkthrough'].filter(Boolean)} />
         </CardFace>
-      </div>
+        </StaffChannel>
+      </div>}
     </Scenario>
   )
 }

@@ -3,6 +3,7 @@ import { DEAL_MODELS, STREAM_PLACEMENTS } from '../data/dealModels'
 import { collapse, emptyGeo, namesInOrder, resolveGeoText, type GeoSelection } from '../data/geo'
 import { GeoPicker } from '../components/GeoPicker'
 import { Bubble, CardFace, MiniApp, TgShell } from '../components/frames'
+import { GuardChat, GUARD_SCENES, useScene } from './GuardScenes'
 import { Scenario } from '../components/Scenario'
 import { Btn, ChoiceGrid, CustomAmount, DraftBar, KeyVal, MultiGrid, PendingBlock, Pill, SampleChip, TextArea, TextInput } from '../components/ui'
 
@@ -102,7 +103,9 @@ export function Flow2() {
   }
 
   const countries = namesInOrder(geo)
-  const site = kind !== 'streamer'
+  const site = kind === 'seo' || kind === 'listing'
+  const [chatQ, setChatQ] = useState(0)
+  const [scene, setScene] = useScene([14, 19, 20, 22, 23, 24])
   const pending = useMemo(() => {
     const items: string[] = []
     if (proof === 'later' || proof === '') items.push('Track record pending — not paid against stats until received')
@@ -136,7 +139,7 @@ export function Flow2() {
           {checked && /northseareviews|kaistreams|slotindex/i.test(source) && (
             <div className="space-y-2 rounded-xl border border-[var(--line)] p-3 text-sm">
               <div className="flex gap-2"><SampleChip /> <span>Database, live page and Semrush checks are sample results.</span></div>
-              <div>Known source: {/kaistreams/i.test(source) ? 'Streamer / Community' : /slotindex/i.test(source) ? 'Comparison / Listing' : 'SEO site'}.</div>
+              <div>Known source: {kind === 'blank' ? 'Type not chosen yet' : /kaistreams/i.test(source) ? 'Streamer / Community' : /slotindex/i.test(source) ? 'Comparison / Listing' : 'SEO site'}.</div>
               {site && <div>Sample Semrush: Germany 42%, Sweden 18%, United Kingdom 22%, Canada 8%.</div>}
               {site && <Pill tone="warn">United Kingdom is a strong unclaimed GEO.</Pill>}
               {site && includeUk === '' && (
@@ -161,6 +164,14 @@ export function Flow2() {
               <div className="flex gap-2"><Btn tone="primary" onClick={() => setStep(2)}>Confirm</Btn><Btn onClick={() => setChecked(false)}>Edit</Btn></div>
             </div>
           )}
+        </div>
+      )}
+      {step === 2 && kind === 'blank' && (
+        <div className="space-y-2">
+          <p className="text-sm">What do you run? This intake stays blank until you choose.</p>
+          <Btn onClick={() => setKind('seo')}>SEO review site</Btn>
+          <Btn onClick={() => setKind('streamer')}>Streamer</Btn>
+          <Btn onClick={() => setKind('listing')}>Listing / flat fee site</Btn>
         </div>
       )}
       {step === 2 && site && (
@@ -259,7 +270,7 @@ export function Flow2() {
               {m.undefinedModel && (
                 <div className="mt-2 text-xs">
                   <Pill tone="warn">[TBC]</Pill>
-                  <p className="mt-1 text-[var(--muted)]">The tracker row “{m.trackerName}” does not define this model. No amounts are invented.</p>
+                  <p className="mt-1 text-[var(--muted)]">[TBC]. No balance type, commitment, earning method or KPIs are recorded.</p>
                   <TextArea className="mt-1" value={wagering} onChange={(e) => { setWagering(e.target.value); setModel(m.id) }} placeholder="What the streamer said, in their words" />
                 </div>
               )}
@@ -281,7 +292,7 @@ export function Flow2() {
           {model === 'withdrawable' && (
             <label className="block text-xs">Monthly maximum cash-out ({currency})<TextInput value={streamerPay.cashout} onChange={(e) => setStreamerPay({ ...streamerPay, cashout: e.target.value })} /></label>
           )}
-          {model === 'wagering' && <p className="text-xs">[TBC] No fee, CPA, RevShare or cash-out field is defined for this model.</p>}
+          {model === 'wagering' && <p className="text-xs">[TBC]. No fee, CPA, RevShare or cash-out is recorded for this model.</p>}
           <div className="grid grid-cols-2 gap-2">
             <Btn tone="choice" selected={upfront === 'yes'} onClick={() => setUpfront('yes')}>Upfront payment: Yes</Btn>
             <Btn tone="choice" selected={upfront === 'no'} onClick={() => setUpfront('no')}>Upfront payment: No</Btn>
@@ -346,6 +357,13 @@ export function Flow2() {
 
   return (
     <Scenario id="2">
+      {!scene && (
+        <div className="flex flex-wrap gap-2 p-3">
+          {[14, 19, 20, 22, 23, 24].map((n) => (
+            <Btn key={n} onClick={() => setScene(n)}>Test {n}</Btn>
+          ))}
+        </div>
+      )}
       <div className="space-y-0">
         <TgShell name={contact || 'Affiliate'} kind="Affiliate chat · sample">
           <Bubble side="in" who={contact || 'Affiliate'}>Hey, what CPA can you do?</Bubble>
@@ -358,11 +376,47 @@ export function Flow2() {
             <DraftBar hasNumber={false} state={draft} onChange={setDraft} />
           </Bubble>
         </TgShell>
-        {surface === 'mini' ? <MiniApp title="Affiliate intake" subtitle="Sample affiliates only">{form}</MiniApp> : (
+        {scene ? (
+          <div className="space-y-2 p-3">
+            <GuardChat scene={GUARD_SCENES.find((s) => s.n === scene)!} />
+            <Btn onClick={() => setScene(null)}>Back to the intake</Btn>
+          </div>
+        ) : surface === 'mini' ? <MiniApp title="Affiliate intake" subtitle="Sample affiliates only">{form}</MiniApp> : (
           <TgShell name={contact || 'Affiliate'} kind="One question, edited in place">
             <Bubble side="out" who="AI Affiliate Manager">
-              <div className="text-[11px] opacity-70">Question {step} of 6. This message is edited in place.</div>
-              {form}
+              <div className="text-[11px] opacity-70">Question {chatQ + 1} of 8. This message is edited in place.</div>
+              {chatQ === 0 && (
+                <div className="space-y-2">
+                  <p>What is your site or channel?</p>
+                  <TextInput value={source} onChange={(e) => { setSource(e.target.value); setChecked(false) }} placeholder="URL or handle" />
+                  <Btn onClick={() => setChecked(true)}>Run sample lookup</Btn>
+                </div>
+              )}
+              {chatQ === 1 && <p>{!source ? 'No URL or handle, so the lookup is not run.' : /northseareviews|kaistreams|slotindex/i.test(source) ? 'Sample lookup is ready. Confirm it in the form, or continue.' : 'Not in the launch database. Live pages: not checked. Semrush: not checked.'}</p>}
+              {chatQ === 2 && (kind === 'blank' ? <p>What do you run? Choose SEO, streamer, or listing in the Mini App, or type it next. Nothing is assumed.</p> : site ? <p>Do any of your sources only accept locally licensed brands?</p> : <p>Which platform do you stream on?</p>)}
+              {chatQ === 2 && kind === 'blank' && (
+                <div className="flex flex-wrap gap-2">
+                  <Btn onClick={() => setKind('seo')}>SEO review site</Btn>
+                  <Btn onClick={() => setKind('streamer')}>Streamer</Btn>
+                  <Btn onClick={() => setKind('listing')}>Listing / flat fee site</Btn>
+                </div>
+              )}
+              {chatQ === 2 && site && (
+                <div className="flex gap-2">
+                  <Btn tone="choice" selected={local === 'yes'} onClick={() => setLocal('yes')}>Yes</Btn>
+                  <Btn tone="choice" selected={local === 'no'} onClick={() => setLocal('no')}>No</Btn>
+                </div>
+              )}
+              {chatQ === 2 && kind === 'streamer' && <TextInput value={platform} onChange={(e) => setPlatform(e.target.value)} placeholder="Platform" />}
+              {chatQ === 3 && <p>Which GEOs do you cover? Use the Mini App picker, or send them one country at a time here. Current: {collapse(geo) || 'none yet'}.</p>}
+              {chatQ === 4 && <p>How many FTDs a month do you expect? Current answer: {ftd}.</p>}
+              {chatQ === 5 && <TextInput value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Your name" />}
+              {chatQ === 6 && <p>{kind === 'streamer' ? `Which deal model? Current: ${DEAL_MODELS.find((m) => m.id === model)?.name}. The wagering model is [TBC].` : 'Which commercial term are you asking for: RevShare, CPA, Hybrid, a flat fee, or a one-time listing fee? One at a time.'}</p>}
+              {chatQ === 7 && <p>Qualification summary is ready. Source {source || 'missing'}, type {kind === 'blank' ? 'not set' : kind}. Confirm it in the summary, or say what to edit.</p>}
+              <div className="flex gap-2">
+                {chatQ > 0 && <Btn onClick={() => setChatQ((q) => q - 1)}>Back</Btn>}
+                {chatQ < 7 && <Btn tone="primary" onClick={() => setChatQ((q) => q + 1)}>Next</Btn>}
+              </div>
             </Bubble>
           </TgShell>
         )}

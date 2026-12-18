@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CardFace } from '../components/frames'
+import { CardFace, StaffChannel } from '../components/frames'
 import { Scenario } from '../components/Scenario'
 import { Btn, PendingBlock, Pill, SampleChip, TextArea, TextInput } from '../components/ui'
 
@@ -65,7 +65,8 @@ export function Flow15() {
           </div>
         )}
         {tab === 'day' && (
-          <CardFace eyebrow="Internal daily summary" title="Daily Summary Card">
+          <StaffChannel>
+          <CardFace eyebrow="Internal daily summary · Teams and Telegram" title="Daily Summary Card">
             <SampleChip />
             <p>New affiliates: NorthSea Reviews, KaiStreams, SlotIndex (all sample).</p>
             <p>Deals waiting: SpinVault × NorthSea, with the brand.</p>
@@ -80,6 +81,7 @@ export function Flow15() {
             ]} />
             <p className="text-xs">Lloyd can read this summary. He is not asked to clear a gate.</p>
           </CardFace>
+          </StaffChannel>
         )}
       </div>
     </Scenario>

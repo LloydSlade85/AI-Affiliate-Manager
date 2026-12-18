@@ -128,7 +128,7 @@ function DealReference() {
   return (
     <div className="prose-docs">
       <h1>TheHog streamer deal models</h1>
-      <p>Four models from the Streamer Agency Tracker. The fourth row is stored as “Wagering based modal” and has no balance type, commitment, earning method or KPIs, so it is undefined. The intake form asks for a free-text description instead of inventing terms.</p>
+      <p>Four models from the Streamer Agency Tracker. The wagering based model is [TBC]: no balance type, commitment, earning method or KPIs are recorded for it. The intake form takes the streamer's own words for that model.</p>
       <div className="not-prose overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>

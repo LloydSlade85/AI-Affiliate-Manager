@@ -12,7 +12,7 @@ Status key used in the capability map:
 
 ## 1. Summary
 
-The AI Affiliate Manager (AI AM) is a DialogBrain agent that does the day-to-day conversation work of an Aff-Starter Account Manager with affiliates, client brands and the internal team. It launches before Aff-Starter OS and must be live by 24 Dec 2026. At launch, client brands talk to it in one Telegram group per brand, and the internal team works with it on Telegram. Until Aff-Starter OS is live, it uses a database on AWS; it connects to Aff-Starter OS when the OS is live (OS target: first week of January 2027). It answers from the Aff-Starter knowledge base in this folder and from live data in the launch database, and in Aff-Starter OS once it is live. It qualifies affiliates, negotiates only inside limits set per brand, runs the deal check, prepares deal proposals for the human AM to submit, delivers tracking links once a deal is approved, shares weekly numbers and nudges, and hands anything outside its limits to the right person.
+The AI Affiliate Manager (AI AM) is a DialogBrain agent that does the day-to-day conversation work of an Aff-Starter Account Manager with affiliates, client brands and the internal team. It launches before Aff-Starter OS and must be live by 24 Dec 2026. At launch, client brands talk to it in one Telegram group per brand and in Microsoft Teams, and the internal team works with it on Telegram and in Teams. Until Aff-Starter OS is live, it uses a database on AWS; it connects to Aff-Starter OS when the OS is live (OS target: first week of January 2027). It answers from the Aff-Starter knowledge base in this folder and from live data in the launch database, and in Aff-Starter OS once it is live. It qualifies affiliates, negotiates only inside limits set per brand, runs the deal check, prepares deal proposals for the human AM to submit, delivers tracking links once a deal is approved, shares weekly numbers and nudges, and hands anything outside its limits to the right person.
 
 It never approves, never commits money beyond the brand's limits, never invents a rate, and drafts first: every message is a draft that a person approves. There is no auto-send in any phase.
 
@@ -49,7 +49,7 @@ It never approves, never commits money beyond the brand's limits, never invents 
 - REST API, signed webhooks with retries, MCP server per workspace, HTTP-API and MCP integrations that agents can call as tools, customer workspaces for partners, connect sessions for embedding channel login in another app, n8n node, Python SDK.
 
 ### 3.3 Launch channels
-At launch, client brands talk to the AI in one Telegram group per brand, and the internal team works with it on Telegram.
+At launch, client brands talk to the AI in one Telegram group per brand and in Microsoft Teams, and the internal team works with it on Telegram and in Teams.
 
 ## 4. Users
 
@@ -248,7 +248,7 @@ get_brand_profile (section 10.3) returns the onboarding check status, so the AI 
 - Ongoing profile edits: the AI reopens the onboarding Mini App / web form pre-filled with the brand's current checked profile, or uses Telegram chat. Only the changed field is re-confirmed by the brand and re-checked by the Operations Manager, and only that field's Summary Card is posted in the brand group.
 - Monthly Brand Feedback Form: once a month, the AI offers each brand a Mini App / web form pre-filled with the current player value per GEO and source type, deal limits and budgets, and accepted and excluded markets, each with Confirm or Edit, plus optional comments. Telegram chat is the alternative. Only the Monthly Feedback Summary Card, and follow-ups for missing or unclear items one at a time, are posted in the brand group. Changed fields are re-confirmed by the brand and re-checked by the Operations Manager.
 - The AI sends weekly results as a Weekly Results Card, chases approvals with reminder cards, and answers service questions from knowledge base 01 and 02. It never agrees pricing, billing, contract, tier or invoice changes, never promises results, and never shares other brands' data or affiliate benchmarks. Rules and templates are in knowledge base 17.
-- Internal team: works with the AI on Telegram. The AI sends drafts to approve, deals needing a person, a Daily Summary Card (new affiliates, deals waiting, approvals overdue, pending gates per brand and deal), deal-check verdicts, Match Cards, nudge and Renewal Action Cards, Call Notes Cards, Escalation Cards, outreach batch cards, and the Business Case Card with each deal proposal (a short summary plus the full case, with pending gates, to the brand's AM). Each internal card is one message laid out for a phone, with pending items under "Pending", and is internal only (knowledge base 18). The team approves, edits or rejects by reply. Each person sees only what their role covers. The CEO has read-only oversight and no approval role. Rules and reply formats are in knowledge base 18. Whether a Telegram reply can approve a DialogBrain draft: Denys to confirm.
+- Internal team: works with the AI on Telegram and in Microsoft Teams. The AI sends drafts to approve, deals needing a person, a Daily Summary Card (new affiliates, deals waiting, approvals overdue, pending gates per brand and deal), deal-check verdicts, Match Cards, nudge and Renewal Action Cards, Call Notes Cards, Escalation Cards, outreach batch cards, and the Business Case Card with each deal proposal (a short summary plus the full case, with pending gates, to the brand's AM). Each internal card is one message laid out for a phone, with pending items under "Pending", and is internal only (knowledge base 18). The team approves, edits or rejects by reply. Each person sees only what their role covers. The CEO has read-only oversight and no approval role. Rules and reply formats are in knowledge base 18. Whether a Telegram reply can approve a DialogBrain draft: Denys to confirm.
 
 ## 6. Channels and platforms
 
@@ -267,9 +267,10 @@ get_brand_profile (section 10.3) returns the onboarding check status, so the AI 
 | Web chat widget | Not at launch; later if wanted | Widget restricted to own domains; headless mode | Documented |
 | Google Meet calls | Weekly calls, intro calls (optional) | Meeting bot: transcription, translation; presenter agent on Meet only | Documented |
 | Voice (phone, Telegram, WhatsApp calls) | Not in scope for launch | Voice agents, call transfer to human | Documented; out of scope |
+| Microsoft Teams | Affiliates, brand conversations, and the internal team, alongside Telegram | DialogBrain Teams channel. How the tenant is connected is [TBC] | Launch channel |
 | Custom channel | Aff-Starter OS in-app messages, if wanted later | Custom channel guide | Documented |
 
-At launch the channels are Telegram only for brands and the team. Channel accounts: which Telegram account or bot the AI speaks from is Open decision D2. The recommendation is company-owned Aff-Starter affiliate-team accounts (not personal staff accounts and not the CEO's @AffStarter account), so a person leaving never takes the channel with them.
+At launch the channels are Telegram and Microsoft Teams for brands and the team. Channel accounts: which Telegram account or bot the AI speaks from is Open decision D2. The recommendation is company-owned Aff-Starter affiliate-team accounts (not personal staff accounts and not the CEO's @AffStarter account), so a person leaving never takes the channel with them.
 
 ## 7. Workspace layout
 

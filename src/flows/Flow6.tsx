@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { breakEvenFtds, explainSum, valueNeeded } from '../data/breakEven'
-import { CardFace, StaffChannel, TgShell } from '../components/frames'
+import { CardFace, StaffChannel, TalkChannel } from '../components/frames'
 import { GuardChat, GUARD_SCENES, useScene } from './GuardScenes'
 import { Scenario } from '../components/Scenario'
 import { Btn, PendingBlock, Pill, SampleChip, TextArea, TextInput } from '../components/ui'
@@ -53,7 +53,7 @@ export function Flow6() {
           <Btn tone="choice" selected={ltvMode === 'pending'} onClick={() => setLtvMode('pending')}>Pending per deal</Btn>
           {ltvMode === 'given' && <TextInput className="max-w-32" value={String(ltv)} onChange={(e) => setLtv(Number(e.target.value) || 0)} />}
         </div>
-        <TgShell name="Aff-Starter x SpinVault (Client)" kind="Brand group · sample">
+        <TalkChannel name="Aff-Starter x SpinVault (Client)" kind="Brand group · sample">
           <CardFace eyebrow="Deal Proposal Card" title="Players needed at the value needed" actions={whoDecides === 'brand' ? (
             <>
               <Btn small tone="primary" onClick={() => setDecision('Approved by a brand-side approver. The AI did not approve.')}>Approve</Btn>
@@ -99,7 +99,7 @@ export function Flow6() {
             )}
             <PendingBlock items={['Sweden country page not confirmed', ltvMode === 'pending' ? 'DACH SEO player value pending per deal' : ''].filter(Boolean)} />
           </CardFace>
-        </TgShell>
+        </TalkChannel>
         <StaffChannel>
         <CardFace eyebrow="Internal · Teams and Telegram" title="Business Case Card">
           <SampleChip />

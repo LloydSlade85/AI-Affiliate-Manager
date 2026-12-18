@@ -91,6 +91,20 @@ export function TeamsShell({
   )
 }
 
+export function TalkChannel({ name, kind, children }: { name: string; kind: string; children: React.ReactNode }) {
+  const [channel, setChannel] = useState<'Telegram' | 'Teams'>('Telegram')
+  const Shell = channel === 'Teams' ? TeamsShell : TgShell
+  return (
+    <div className="space-y-2">
+      <div className="flex gap-2 px-3 pt-3">
+        <button type="button" className={`rounded-full border px-3 py-1 text-xs ${channel === 'Telegram' ? 'border-[#18aeae] bg-[#18aeae]/15' : 'border-[var(--line)]'}`} onClick={() => setChannel('Telegram')}>Telegram</button>
+        <button type="button" className={`rounded-full border px-3 py-1 text-xs ${channel === 'Teams' ? 'border-[#18aeae] bg-[#18aeae]/15' : 'border-[var(--line)]'}`} onClick={() => setChannel('Teams')}>Teams</button>
+      </div>
+      <Shell name={name} kind={kind}>{children}</Shell>
+    </div>
+  )
+}
+
 export function StaffChannel({ children }: { children: React.ReactNode }) {
   const [channel, setChannel] = useState<'Teams' | 'Telegram'>('Teams')
   const Shell = channel === 'Teams' ? TeamsShell : TgShell

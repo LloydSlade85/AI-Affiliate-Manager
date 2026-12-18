@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { DEAL_MODELS, STREAM_PLACEMENTS } from '../data/dealModels'
 import { collapse, emptyGeo, namesInOrder, resolveGeoText, type GeoSelection } from '../data/geo'
 import { GeoPicker } from '../components/GeoPicker'
-import { Bubble, CardFace, MiniApp, TgShell } from '../components/frames'
+import { Bubble, CardFace, MiniApp, TalkChannel } from '../components/frames'
 import { GuardChat, GUARD_SCENES, useScene } from './GuardScenes'
 import { Scenario } from '../components/Scenario'
 import { Btn, ChoiceGrid, CustomAmount, DraftBar, KeyVal, MultiGrid, PendingBlock, Pill, SampleChip, TextArea, TextInput } from '../components/ui'
@@ -99,21 +99,29 @@ export function Flow2() {
       setPages({})
       setContact('')
       setChecked(false)
+      setFtd('')
+      setIncludeUk('')
+      setProof('')
+      setFiles([])
+      setLocalMarkets([])
+      setStreamerPay({ fee: '', cpa: '', rs: '', cashout: '' })
+      setChatQ(0)
     }
   }
 
   const countries = namesInOrder(geo)
   const site = kind === 'seo' || kind === 'listing'
+  const typeLabel = kind === 'seo' ? 'SEO review site' : kind === 'streamer' ? 'Streamer' : kind === 'listing' ? 'Listing site' : 'Not set'
   const [chatQ, setChatQ] = useState(0)
   const [scene, setScene] = useScene([14, 19, 20, 22, 23, 24])
   const pending = useMemo(() => {
     const items: string[] = []
     if (proof === 'later' || proof === '') items.push('Track record pending — not paid against stats until received')
     countries.forEach((c) => { if (pages[c] !== 'confirmed') items.push(`${c}: country page link needed — not paid until confirmed`) })
-    if (includeUk === '') items.push('United Kingdom showed in the sample traffic check and is not claimed')
+    if (site && checked && includeUk === '') items.push('United Kingdom showed in the sample traffic check and is not claimed')
     if (kind === 'listing' && !placement.exposure) items.push('Listing exposure missing')
     return items
-  }, [proof, countries, pages, includeUk, kind, placement.exposure])
+  }, [proof, countries, pages, includeUk, kind, placement.exposure, site, checked])
 
   const form = (
     <div className="space-y-4">
@@ -188,7 +196,7 @@ export function Flow2() {
           <TextInput placeholder="Optional: brand types that top the pages and convert" />
         </div>
       )}
-      {step === 2 && !site && <p className="text-sm">Local-licence question is for sites and listings. Streamer intake continues to markets.</p>}
+      {step === 2 && kind === 'streamer' && <p className="text-sm">Local-licence question is for sites and listings. Streamer intake continues to markets.</p>}
       {step === 3 && (
         <div className="space-y-2">
           <GeoPicker selection={geo} onChange={setGeo} />
@@ -257,7 +265,15 @@ export function Flow2() {
           )}
         </div>
       )}
-      {step === 5 && !site && (
+      {step === 5 && kind === 'blank' && (
+        <div className="space-y-2">
+          <p className="text-sm">Choose what this affiliate runs before any deal model is shown.</p>
+          <Btn onClick={() => setKind('seo')}>SEO review site</Btn>
+          <Btn onClick={() => setKind('streamer')}>Streamer</Btn>
+          <Btn onClick={() => setKind('listing')}>Listing / flat fee site</Btn>
+        </div>
+      )}
+      {step === 5 && kind === 'streamer' && (
         <div className="space-y-3">
           {DEAL_MODELS.map((m) => (
             <div key={m.id} className={`rounded-2xl border p-3 ${model === m.id ? 'border-[var(--accent)]' : 'border-[var(--line)]'}`}>
@@ -321,12 +337,12 @@ export function Flow2() {
           <CardFace eyebrow="Affiliate chat" title="Qualification Summary Card" actions={<><Btn small tone="primary" onClick={() => setSummaryNote('Affiliate confirmed the summary. Checks stay on the internal card.')}>Confirm</Btn><Btn small onClick={() => { setSummaryNote(''); setStep(1) }}>Edit</Btn></>}>
             <KeyVal rows={[
               { k: 'Source', v: source || '—' },
-              { k: 'Type', v: kind === 'seo' ? 'SEO review site' : kind === 'streamer' ? 'Streamer' : kind === 'listing' ? 'Listing site' : 'Not set' },
+              { k: 'Type', v: typeLabel },
               { k: 'Markets', v: collapse(geo) || '—' },
-              { k: 'Brands accepted', v: countries.map((c) => `${c}: ${local === 'yes' && localMarkets.includes(c) ? 'regulated only' : 'regulated and unregulated'}`).join('; ') || '—' },
+              { k: 'Brands accepted', v: kind === 'blank' ? 'Type not set. Licence question not asked.' : !site ? 'Not a site. Licence question not asked.' : local === '' ? 'Not answered yet' : countries.map((c) => `${c}: ${local === 'yes' && localMarkets.includes(c) ? 'regulated only' : 'regulated and unregulated'}`).join('; ') || '—' },
               { k: 'Pages', v: countries.map((c) => `${c}: ${pages[c] === 'confirmed' ? (c === 'Canada' ? 'confirmed, main list is international; Ontario is the licensed list' : 'confirmed') : 'not confirmed'}`).join('; ') || '—' },
-              { k: 'FTDs', v: ftd },
-              { k: 'Deal', v: !site ? `${DEAL_MODELS.find((m) => m.id === model)?.name}. ${currency} fee ${streamerPay.fee || '—'}, CPA ${streamerPay.cpa || '—'}, RevShare ${streamerPay.rs || '—'}%, cash-out ${streamerPay.cashout || '—'}` : shapes.map((id) => `${id} ${fees[id] || '—'}`).join(', ') || '—' },
+              { k: 'FTDs', v: ftd || '—' },
+              { k: 'Deal', v: kind === 'blank' ? 'Not set' : kind === 'streamer' ? `${DEAL_MODELS.find((m) => m.id === model)?.name}. ${currency} fee ${streamerPay.fee || '—'}, CPA ${streamerPay.cpa || '—'}, RevShare ${streamerPay.rs || '—'}%, cash-out ${streamerPay.cashout || '—'}` : shapes.map((id) => `${id} ${fees[id] || '—'}`).join(', ') || '—' },
               { k: 'Track record', v: proof === 'received' ? 'Received' : 'Missing' },
               { k: 'Contact', v: `${contact || '—'} · ${channel}` },
             ]} />
@@ -365,7 +381,7 @@ export function Flow2() {
         </div>
       )}
       <div className="space-y-0">
-        <TgShell name={contact || 'Affiliate'} kind="Affiliate chat · sample">
+        <TalkChannel name={contact || 'Affiliate'} kind="Affiliate chat · sample">
           <Bubble side="in" who={contact || 'Affiliate'}>Hey, what CPA can you do?</Bubble>
           <Bubble side="out" who="AI Affiliate Manager">
             Hey {contact || 'there'}, thanks for reaching out. This is the Aff-Starter affiliate team. We work with casino and sportsbook brands, crypto and fiat. Share your site or channel, the GEOs you cover and the traffic you run, and I’ll see which brands fit. I can’t quote a CPA before that.
@@ -375,14 +391,14 @@ export function Flow2() {
             </div>
             <DraftBar hasNumber={false} state={draft} onChange={setDraft} />
           </Bubble>
-        </TgShell>
+        </TalkChannel>
         {scene ? (
           <div className="space-y-2 p-3">
             <GuardChat scene={GUARD_SCENES.find((s) => s.n === scene)!} />
             <Btn onClick={() => setScene(null)}>Back to the intake</Btn>
           </div>
         ) : surface === 'mini' ? <MiniApp title="Affiliate intake" subtitle="Sample affiliates only">{form}</MiniApp> : (
-          <TgShell name={contact || 'Affiliate'} kind="One question, edited in place">
+          <TalkChannel name={contact || 'Affiliate'} kind="One question, edited in place">
             <Bubble side="out" who="AI Affiliate Manager">
               <div className="text-[11px] opacity-70">Question {chatQ + 1} of 8. This message is edited in place.</div>
               {chatQ === 0 && (
@@ -392,33 +408,106 @@ export function Flow2() {
                   <Btn onClick={() => setChecked(true)}>Run sample lookup</Btn>
                 </div>
               )}
-              {chatQ === 1 && <p>{!source ? 'No URL or handle, so the lookup is not run.' : /northseareviews|kaistreams|slotindex/i.test(source) ? 'Sample lookup is ready. Confirm it in the form, or continue.' : 'Not in the launch database. Live pages: not checked. Semrush: not checked.'}</p>}
-              {chatQ === 2 && (kind === 'blank' ? <p>What do you run? Choose SEO, streamer, or listing in the Mini App, or type it next. Nothing is assumed.</p> : site ? <p>Do any of your sources only accept locally licensed brands?</p> : <p>Which platform do you stream on?</p>)}
+              {chatQ === 1 && (
+                <div className="space-y-2">
+                  <p>{!source ? 'No URL or handle, so the lookup is not run.' : /northseareviews|kaistreams|slotindex/i.test(source) ? `Sample lookup ready. Known source: ${typeLabel}.` : 'Not in the launch database. Live pages: not checked. Semrush: not checked.'}</p>
+                  {checked && source && <div className="flex gap-2"><Btn small tone="primary" onClick={() => setChatQ(2)}>Confirm</Btn><Btn small onClick={() => { setChecked(false); setChatQ(0) }}>Edit</Btn></div>}
+                </div>
+              )}
               {chatQ === 2 && kind === 'blank' && (
-                <div className="flex flex-wrap gap-2">
-                  <Btn onClick={() => setKind('seo')}>SEO review site</Btn>
-                  <Btn onClick={() => setKind('streamer')}>Streamer</Btn>
-                  <Btn onClick={() => setKind('listing')}>Listing / flat fee site</Btn>
+                <div className="space-y-2">
+                  <p>What do you run? Nothing is assumed.</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Btn onClick={() => setKind('seo')}>SEO review site</Btn>
+                    <Btn onClick={() => setKind('streamer')}>Streamer</Btn>
+                    <Btn onClick={() => setKind('listing')}>Listing / flat fee site</Btn>
+                  </div>
                 </div>
               )}
               {chatQ === 2 && site && (
-                <div className="flex gap-2">
-                  <Btn tone="choice" selected={local === 'yes'} onClick={() => setLocal('yes')}>Yes</Btn>
-                  <Btn tone="choice" selected={local === 'no'} onClick={() => setLocal('no')}>No</Btn>
+                <div className="space-y-2">
+                  <p>Do any of your sources only accept locally licensed brands?</p>
+                  <div className="flex gap-2">
+                    <Btn tone="choice" selected={local === 'yes'} onClick={() => setLocal('yes')}>Yes</Btn>
+                    <Btn tone="choice" selected={local === 'no'} onClick={() => setLocal('no')}>No</Btn>
+                  </div>
                 </div>
               )}
-              {chatQ === 2 && kind === 'streamer' && <TextInput value={platform} onChange={(e) => setPlatform(e.target.value)} placeholder="Platform" />}
-              {chatQ === 3 && <p>Which GEOs do you cover? Use the Mini App picker, or send them one country at a time here. Current: {collapse(geo) || 'none yet'}.</p>}
-              {chatQ === 4 && <p>How many FTDs a month do you expect? Current answer: {ftd}.</p>}
-              {chatQ === 5 && <TextInput value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Your name" />}
-              {chatQ === 6 && <p>{kind === 'streamer' ? `Which deal model? Current: ${DEAL_MODELS.find((m) => m.id === model)?.name}. The wagering model is [TBC].` : 'Which commercial term are you asking for: RevShare, CPA, Hybrid, a flat fee, or a one-time listing fee? One at a time.'}</p>}
-              {chatQ === 7 && <p>Qualification summary is ready. Source {source || 'missing'}, type {kind === 'blank' ? 'not set' : kind}. Confirm it in the summary, or say what to edit.</p>}
-              <div className="flex gap-2">
+              {chatQ === 2 && kind === 'streamer' && (
+                <div className="space-y-2">
+                  <p>Which platform do you stream on?</p>
+                  <TextInput value={platform} onChange={(e) => setPlatform(e.target.value)} placeholder="Platform" />
+                </div>
+              )}
+              {chatQ === 3 && (
+                <div className="space-y-2">
+                  <p>Which GEOs do you cover?</p>
+                  <GeoPicker selection={geo} onChange={setGeo} />
+                </div>
+              )}
+              {chatQ === 4 && (
+                <div className="space-y-2">
+                  <p>How many FTDs a month do you expect?</p>
+                  <ChoiceGrid options={FTD} value={ftd} onChange={setFtd} />
+                  <CustomAmount currency="FTDs" onSubmit={(n) => setFtd(String(n))} placeholder="Exact FTDs / month" />
+                </div>
+              )}
+              {chatQ === 5 && (
+                <div className="space-y-2">
+                  <p>What is your name?</p>
+                  <TextInput value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Your name" />
+                </div>
+              )}
+              {chatQ === 6 && kind === 'blank' && (
+                <div className="space-y-2">
+                  <p>Choose what you run before a deal model is shown.</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Btn onClick={() => setKind('seo')}>SEO review site</Btn>
+                    <Btn onClick={() => setKind('streamer')}>Streamer</Btn>
+                    <Btn onClick={() => setKind('listing')}>Listing / flat fee site</Btn>
+                  </div>
+                </div>
+              )}
+              {chatQ === 6 && site && (
+                <div className="space-y-2">
+                  <p>Which commercial term are you asking for? Each option is its own button.</p>
+                  <MultiGrid
+                    options={[
+                      { id: 'rs', label: 'RevShare' },
+                      { id: 'cpa', label: 'CPA' },
+                      { id: 'hybrid', label: 'Hybrid' },
+                      { id: 'flat', label: 'Flat / exposure fee' },
+                      { id: 'listing', label: 'One-time listing fee' },
+                    ]}
+                    value={shapes}
+                    onToggle={(id) => setShapes((s) => s.includes(id) ? s.filter((x) => x !== id) : [...s, id])}
+                  />
+                </div>
+              )}
+              {chatQ === 6 && kind === 'streamer' && (
+                <div className="space-y-2">
+                  <p>Which deal model? Wagering based model is [TBC].</p>
+                  {DEAL_MODELS.map((m) => (
+                    <Btn key={m.id} tone="choice" selected={model === m.id} onClick={() => setModel(m.id)}>{m.name}</Btn>
+                  ))}
+                </div>
+              )}
+              {chatQ === 7 && (
+                <div className="space-y-2">
+                  <p>Qualification summary. Source {source || 'missing'}. Type {typeLabel}. Markets {collapse(geo) || 'none'}.</p>
+                  <div className="flex gap-2">
+                    <Btn small tone="primary" onClick={() => setSummaryNote('Affiliate confirmed the summary. Checks stay on the internal card.')}>Confirm</Btn>
+                    <Btn small onClick={() => { setSummaryNote(''); setChatQ(0) }}>Edit</Btn>
+                  </div>
+                  {summaryNote && <p>{summaryNote}</p>}
+                </div>
+              )}
+              <div className="mt-2 flex gap-2">
                 {chatQ > 0 && <Btn onClick={() => setChatQ((q) => q - 1)}>Back</Btn>}
                 {chatQ < 7 && <Btn tone="primary" onClick={() => setChatQ((q) => q + 1)}>Next</Btn>}
               </div>
             </Bubble>
-          </TgShell>
+          </TalkChannel>
         )}
       </div>
     </Scenario>

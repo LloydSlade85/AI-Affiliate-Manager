@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bubble, CardFace, TgShell } from '../components/frames'
+import { Bubble, CardFace, TalkChannel } from '../components/frames'
 import { Scenario } from '../components/Scenario'
 import { Btn, DraftBar, PendingBlock, SampleChip } from '../components/ui'
 
@@ -8,7 +8,7 @@ export function Flow10() {
   const [draft, setDraft] = useState<'draft' | 'approved' | 'edited' | 'skipped'>('draft')
   return (
     <Scenario id="10">
-      <TgShell name="Nora Berg" kind="Payment question · deal currency EUR">
+      <TalkChannel name="Nora Berg" kind="Payment question · deal currency EUR">
         <Bubble side="in" who="Nora">When will I be paid, and does Sweden count?</Bubble>
         <Bubble side="out" who="AI Affiliate Manager">
           Commission is paid by the brand through its affiliate platform, under the payout terms on this deal: monthly, in EUR. Payment covers confirmed markets only. Sweden is not in that set yet. I won’t promise a date or an amount.
@@ -26,7 +26,7 @@ export function Flow10() {
             </CardFace>
           </>
         )}
-      </TgShell>
+      </TalkChannel>
     </Scenario>
   )
 }

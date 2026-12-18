@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { collapse, countryById, emptyGeo, marketCardsFromGeo, namesInOrder, resolveGeoText, type GeoSelection } from '../data/geo'
 import { cpaLabel, CPA_KEYS, ltvLabel, LTV_KEYS, suggestOffer } from '../data/money'
 import { GeoPicker } from '../components/GeoPicker'
-import { Bubble, MiniApp, TgShell } from '../components/frames'
+import { Bubble, MiniApp, TalkChannel } from '../components/frames'
 import { Scenario } from '../components/Scenario'
 import { Btn, ChoiceGrid, CustomAmount, KeyVal, MultiGrid, PendingBlock, Pill, SampleChip, TextArea, TextInput, WizardNav } from '../components/ui'
 
@@ -169,8 +169,29 @@ export function Flow1() {
     return items
   }, [f])
   const blockers = pending.filter((item) => !item.includes('pending per deal') && !item.includes('Brand assets pending'))
-  const chatFields = ['products', 'licence', 'welcome', 'restricted', 'naming'] as const
+  const chatFields = ['url', 'products', 'licence', 'welcome', 'restricted', 'naming'] as const
   const labels = ['', 'Currency', 'Website pre-fill', 'Markets', 'Traffic types', 'Commercial limits', 'Region cards', 'Offer ranges', 'Assets and approvers', 'Brand profile']
+
+  const advance = () => {
+    const parts = step === 2 ? chatFields.length : step === 5 ? 7 : 1
+    if (f.surface === 'chat' && chatPart < parts - 1) {
+      setChatPart((n) => n + 1)
+      return
+    }
+    setChatPart(0)
+    if (step < 9) setStep(step + 1)
+  }
+
+  const retreat = () => {
+    if (chatPart > 0) {
+      setChatPart((n) => n - 1)
+      return
+    }
+    if (step > 1) {
+      setChatPart(0)
+      setStep(step - 1)
+    }
+  }
 
   const question = (
     <div className="space-y-3">
@@ -197,18 +218,17 @@ export function Flow1() {
       {step === 9 && (
         <Summary f={f} cur={cur} rs={rs} pending={pending} blockers={blockers} picking={sectionPick} onPick={(n) => { setSectionPick(false); setStep(n) }} onTogglePick={() => setSectionPick((v) => !v)} />
       )}
+      <WizardNav
+        step={step}
+        total={9}
+        label={labels[step]}
+        onBack={step > 1 || chatPart > 0 ? retreat : undefined}
+        onNext={step < 9 ? advance : undefined}
+        onSkip={step < 9 ? () => { setChatPart(0); setStep(step + 1) } : undefined}
+        nextLabel={step === 8 ? 'Review summary' : 'Next'}
+      />
     </div>
   )
-
-  const advance = () => {
-    const parts = step === 2 ? chatFields.length : step === 5 ? 7 : 1
-    if (f.surface === 'chat' && chatPart < parts - 1) {
-      setChatPart((n) => n + 1)
-      return
-    }
-    setChatPart(0)
-    if (step < 9) setStep(step + 1)
-  }
 
   const body = (
     <div className="space-y-4">
@@ -257,9 +277,9 @@ export function Flow1() {
           {body}
         </MiniApp>
       ) : (
-        <TgShell name="Aff-Starter x SpinVault (Client)" kind="One message, edited in place · sample group">
+        <TalkChannel name="Aff-Starter x SpinVault (Client)" kind="One message, edited in place · sample group">
           <Bubble side="out" who="AI Affiliate Manager">{question}</Bubble>
-        </TgShell>
+        </TalkChannel>
       )}
     </Scenario>
   )

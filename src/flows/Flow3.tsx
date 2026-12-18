@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { usePrefs } from '../prefs'
-import { CardFace, StaffChannel, TgShell } from '../components/frames'
+import { CardFace, StaffChannel, TalkChannel } from '../components/frames'
 import { GuardChat, GUARD_SCENES, useScene } from './GuardScenes'
 import { Scenario } from '../components/Scenario'
 import { Btn, Pill, SampleChip, TextArea } from '../components/ui'
@@ -54,7 +54,7 @@ export function Flow3() {
         </CardFace>
         </StaffChannel>
         {reply && (
-          <TgShell name={reply} kind="Reply routes into pre-filled intake">
+          <TalkChannel name={reply} kind="Reply routes into pre-filled intake">
             <div className="rounded-2xl bg-white p-3 text-sm text-[#1d2a32] dark:bg-[#172026] dark:text-[#e7eef2]">
               <div className="font-semibold">Affiliate Intake Form · pre-filled</div>
               <p className="mt-1">Source, GEOs and traffic type are the stored values. {reply} confirms or edits them, then continues as a new qualification. Sample record.</p>
@@ -63,7 +63,7 @@ export function Flow3() {
                 <Btn small onClick={() => { const name = reply; setReply(null); setRows(rows.map((r) => r.who === name ? { ...r, edit: true } : r)) }}>Edit</Btn>
               </div>
             </div>
-          </TgShell>
+          </TalkChannel>
         )}
       </div>
       )}

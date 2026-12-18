@@ -5,7 +5,7 @@ Prepared for: Denys Deputatov (DialogBrain), who sets up and runs the DialogBrai
 Status key used in the capability map:
 - **Documented**: described in DialogBrain's public docs or help (docs.dialogbrain.com, dialogbrain.com/help).
 - **Partly documented**: the building blocks are documented, but the exact behaviour this spec needs is not.
-- **Denys to confirm**: not found in the public docs. Do not build on it until Denys confirms it exists.
+- **Denys to confirm**: not found in the public docs.
 - **Aff-Starter OS to build**: needs work on the Aff-Starter OS side (owner: Lim).
 
 ---

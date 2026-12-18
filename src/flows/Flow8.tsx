@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CardFace, TgShell } from '../components/frames'
+import { CardFace, TalkChannel } from '../components/frames'
 import { Scenario } from '../components/Scenario'
 import { Btn, PendingBlock, Pill, SampleChip } from '../components/ui'
 
@@ -28,7 +28,7 @@ export function Flow8() {
         {blocked ? (
           <Pill tone="bad">No Go-Live Card. {!gates.link && 'No link is sent, and none is invented.'} Operations (Draza) and the AM are alerted.</Pill>
         ) : (
-          <TgShell name="Nora Berg" kind="Go-Live Card">
+          <TalkChannel name="Nora Berg" kind="Go-Live Card">
             <CardFace eyebrow="Go-Live Card" title="SpinVault is approved (sample)" actions={
               <>
                 <Btn small tone="primary" onClick={() => setCreative('Creatives requested. The brand still approves creative requests.')}>Send creatives</Btn>
@@ -42,7 +42,7 @@ export function Flow8() {
               {creative && <Pill tone="good">{creative}</Pill>}
               <PendingBlock items={[!gates.assets ? 'Brand assets pending' : '', 'Sweden country page not confirmed'].filter(Boolean)} />
             </CardFace>
-          </TgShell>
+          </TalkChannel>
         )}
         <Btn onClick={() => setSync(true)}>Simulate next sync with no clicks</Btn>
         {sync && <Pill tone="warn">No clicks or registrations after sync. Alert sent to the AM and to Draza.</Pill>}

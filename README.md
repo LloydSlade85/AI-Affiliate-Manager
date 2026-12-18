@@ -17,7 +17,13 @@ Open the URL Vite prints (http://localhost:5173).
 npm run build
 ```
 
-`npm run build` typechecks, then writes the production bundle to `dist/`.
+`npm run build` typechecks, then writes the production bundle to `dist/`. The Vite base path is `/AI-Affiliate-Manager/` so the production build loads on the GitHub project site.
+
+## GitHub Pages
+
+The live site is published by `.github/workflows/pages.yml` on every push to `main`.
+
+https://lloydslade85.github.io/AI-Affiliate-Manager/
 
 ## What’s inside
 

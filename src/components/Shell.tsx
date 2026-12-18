@@ -47,14 +47,14 @@ export function Shell() {
   }, [p.flowId, p.mode])
   return (
     <div className="flex h-full min-h-screen flex-col">
-      <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--bg)]/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-[#2b4456] bg-[#13293a] text-white">
         <div className="flex flex-wrap items-center gap-2 px-3 py-2 sm:px-4">
-          <button className="rounded-lg p-2 lg:hidden" onClick={() => p.setNavOpen(!p.navOpen)} aria-label="Open navigation">
+          <button className="rounded-lg p-2 text-white lg:hidden" onClick={() => p.setNavOpen(!p.navOpen)} aria-label="Open navigation">
             {p.navOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
-          <div className="mr-2 min-w-0">
-            <div className="font-serif text-lg leading-none">Aff-Starter</div>
-            <div className="text-[11px] text-[var(--muted)]">AI Affiliate Manager</div>
+          <div className="mr-2 flex min-w-0 items-center gap-2">
+            <img src={`${import.meta.env.BASE_URL}aff-starter-logo.png`} alt="Aff-Starter" className="h-9 w-auto" />
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#78d2d5]">AI Affiliate Manager</div>
           </div>
           <div className="flex rounded-full border border-[var(--line)] p-0.5">
             <TopBtn on={p.mode === 'scenarios'} onClick={() => p.openFlow(p.flowId)}>Scenarios</TopBtn>
@@ -66,12 +66,12 @@ export function Shell() {
               <TopBtn on={p.viewport === 'mobile'} onClick={() => p.setViewport('mobile')}><Smartphone size={14} /> Mobile</TopBtn>
             </div>
             <button
-              className={cx('rounded-full border px-3 py-1.5 text-xs', p.showNotes ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--line)]')}
+              className={cx('rounded-full border px-3 py-1.5 text-xs', p.showNotes ? 'border-[#18aeae] bg-[#18aeae]/20 text-white' : 'border-[#2b4456] text-[#cdd8df]')}
               onClick={() => p.setShowNotes(!p.showNotes)}
             >
               {p.showNotes ? 'Explanations on' : 'Explanations off'}
             </button>
-            <button className="rounded-full border border-[var(--line)] p-2" onClick={() => p.setTheme(p.theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle colour mode">
+            <button className="rounded-full border border-[#2b4456] p-2 text-white" onClick={() => p.setTheme(p.theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle colour mode">
               {p.theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
           </div>
@@ -85,7 +85,7 @@ export function Shell() {
           )}>
             {GROUPS.map((group) => (
               <div key={group} className="mb-4">
-                <div className="mb-1 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">{group}</div>
+                <div className="mb-1 px-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">{group}</div>
                 {FLOWS.filter((f) => f.group === group).map((f) => (
                   <button
                     key={f.id}
@@ -110,7 +110,7 @@ export function Shell() {
 
 function TopBtn({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} className={cx('inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs', on ? 'bg-[var(--ink)] text-[var(--bg)]' : 'text-[var(--muted)]')}>
+    <button onClick={onClick} className={cx('inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs', on ? 'bg-[#18aeae] font-semibold text-[#13293a]' : 'text-[#cdd8df]')}>
       {children}
     </button>
   )

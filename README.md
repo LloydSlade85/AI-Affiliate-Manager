@@ -25,6 +25,10 @@ The live site is published by `.github/workflows/pages.yml` on every push to `ma
 
 https://lloydslade85.github.io/AI-Affiliate-Manager/
 
+Publishing uses `.github/workflows/pages.yml`. The built site is also on the `gh-pages` branch. GitHub Pages has to be switched on once in the repository settings (Settings → Pages → GitHub Actions, or the `gh-pages` branch) before that URL serves the app.
+
+The interface uses the Aff-Starter mark from aff-starter.com (`/img/mockup/logo.png`) and the site’s colours and type: ink `#19384c`, teal `#18aeae`, orange `#f14902`, paper `#fbfbfa`, Space Grotesk for headings, Inter for text, IBM Plex Mono for labels. Dark mode uses the same ink as the background. The public site does not publish a dark theme.
+
 ## What’s inside
 
 - **Scenarios** cover brand onboarding, affiliate intake, outreach, matching, negotiation, proposals, pending deals, go-live, weekly numbers, payments, calls, escalation, the AM copilot, knowledge gaps, and profile edits.

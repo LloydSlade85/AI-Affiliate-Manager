@@ -36,7 +36,7 @@ export function Btn({ tone = 'ghost', selected, small, className, children, ...p
       className={cx(
         'rounded-xl border text-left transition disabled:cursor-not-allowed disabled:opacity-40',
         small ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm',
-        tone === 'primary' && 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] font-semibold',
+        tone === 'primary' && 'border-transparent bg-[var(--cta)] text-white font-semibold',
         tone === 'ghost' && 'border-[var(--line)] bg-[var(--bg-elev)] hover:border-[var(--accent)]',
         tone === 'danger' && 'border-[var(--bad)]/40 bg-[var(--bad)]/10 text-[var(--bad)]',
         tone === 'choice' && (selected

@@ -11,7 +11,7 @@ export function Scenario({ id, children }: { id: string; children: React.ReactNo
   return (
     <div>
       <header className="mb-4">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">Flow {flow.id} · {flow.code}</div>
+        <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">Flow {flow.id} · {flow.code}</div>
         <h1 className="font-serif text-3xl leading-tight">{flow.title}</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--muted)]">{flow.summary}</p>
         <p className="mt-2 text-xs text-[var(--brass)]">Sample data. SpinVault Casino, the affiliates and the figures in this flow are sample records for the walkthrough.</p>

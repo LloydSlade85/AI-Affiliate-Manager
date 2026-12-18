@@ -34,7 +34,7 @@ export function MiniApp({
     <div className="p-3 sm:p-5">
       <div className="mb-4 flex items-start justify-between gap-3 border-b border-[var(--line)] pb-3">
         <div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">Telegram Mini App · web form</div>
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">Telegram Mini App · web form</div>
           <h2 className="font-serif text-2xl leading-tight">{title}</h2>
           {subtitle && <p className="mt-1 text-sm text-[var(--muted)]">{subtitle}</p>}
         </div>
@@ -55,14 +55,14 @@ export function TgShell({
 }) {
   return (
     <div className="flex min-h-[280px] flex-col">
-      <div className="flex items-center gap-3 border-b border-black/10 bg-[#567c94] px-3 py-3 text-white">
+      <div className="flex items-center gap-3 border-b border-black/10 bg-[#19384c] px-3 py-3 text-white">
         <div className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-sm font-semibold">{name.slice(0, 1)}</div>
         <div className="min-w-0">
           <div className="truncate text-sm font-semibold">{name}</div>
           <div className="truncate text-[11px] text-white/80">{kind}</div>
         </div>
       </div>
-      <div className="flex-1 space-y-3 bg-[#d5e4ee] p-3 text-[#1d2a32] dark:bg-[#0e1418] dark:text-[#e7eef2]">{children}</div>
+      <div className="flex-1 space-y-3 bg-[#e8eef2] p-3 text-[#19384c] dark:bg-[#0f2230] dark:text-[#fbfbfa]">{children}</div>
     </div>
   )
 }
@@ -80,7 +80,7 @@ export function Bubble({
     <div className={cx('flex', side === 'out' ? 'justify-end' : 'justify-start')}>
       <div className={cx(
         'max-w-[95%] rounded-2xl px-3 py-2 text-sm shadow-sm',
-        side === 'out' ? 'rounded-br-md bg-[#e7ffd3] text-[#17301a] dark:bg-[#1d3b28] dark:text-[#e7ffe8]' : 'rounded-bl-md bg-white text-[#1d2a32] dark:bg-[#1c262c] dark:text-[#e7eef2]',
+        side === 'out' ? 'rounded-br-md bg-[#e5f7f7] text-[#13293a] dark:bg-[#1a4a4a] dark:text-[#fbfbfa]' : 'rounded-bl-md bg-white text-[#19384c] dark:bg-[#163246] dark:text-[#fbfbfa]',
       )}>
         {who && <div className="mb-1 text-[11px] font-semibold text-[#3d7ea6]">{who}</div>}
         <div className="space-y-2 whitespace-pre-wrap">{children}</div>

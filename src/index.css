@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colours from aff-starter.com :root (ink, teal, orange, paper). */
+  --bg: #fbfbfa;
+  --bg-elev: #ffffff;
+  --ink: #19384c;
+  --muted: #5f686d;
+  --line: #e6e9ec;
+  --accent: #18aeae;
+  --accent-ink: #ffffff;
+  --cta: #f14902;
+  --brass: #f14902;
+  --good: #18aeae;
+  --warn: #f14902;
+  --bad: #9d2c2c;
+  --mock: #f7fbfb;
+  --shadow: 0 18px 50px rgba(25, 56, 76, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark surfaces derived from the site's ink and ink2. The public site itself is light. */
+  --bg: #13293a;
+  --bg-elev: #19384c;
+  --ink: #fbfbfa;
+  --muted: #9fb0bb;
+  --line: #2b4456;
+  --accent: #78d2d5;
+  --accent-ink: #13293a;
+  --cta: #ff4a20;
+  --brass: #ff4a20;
+  --good: #78d2d5;
+  --warn: #ff4a20;
+  --bad: #ffb4b4;
+  --mock: #0f2230;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 0% -10%, rgba(24, 174, 174, 0.12), transparent 50%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.dark body {
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(120, 210, 213, 0.12), transparent 45%),
+    var(--bg);
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+::selection { background: rgba(24, 174, 174, 0.28); }
+
+.app-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+.prose-docs { font-size: 15px; line-height: 1.6; }
+.prose-docs h1 { font-family: "Space Grotesk", sans-serif; font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.8rem; }
+.prose-docs h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.35rem; letter-spacing: -0.02em; margin: 1.6rem 0 0.5rem; scroll-margin-top: 5rem; }
+.prose-docs h3 { font-size: 1.05rem; font-weight: 640; margin: 1.2rem 0 0.4rem; scroll-margin-top: 5rem; }
+.prose-docs p { margin: 0.55rem 0; }
+.prose-docs ul, .prose-docs ol { margin: 0.4rem 0 0.7rem; padding-left: 1.2rem; }
+.prose-docs li { margin: 0.2rem 0; }
+.prose-docs a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-docs table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.8rem 0 1rem; display: block; overflow-x: auto; }
+.prose-docs th, .prose-docs td { border: 1px solid var(--line); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.prose-docs th { background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev)); }
+.prose-docs code { font-size: 0.86em; background: color-mix(in srgb, var(--ink) 6%, transparent); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.prose-docs hr { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0; }
+.prose-docs blockquote { margin: 0.6rem 0; padding-left: 0.8rem; border-left: 3px solid var(--brass); color: var(--muted); }
+
+.mock-surface {
+  background: var(--mock);
+  color: var(--ink);
+}

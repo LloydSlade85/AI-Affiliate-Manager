@@ -21,11 +21,9 @@ npm run build
 
 ## GitHub Pages
 
-The live site is published by `.github/workflows/pages.yml` on every push to `main`.
+The live site is https://lloydslade85.github.io/AI-Affiliate-Manager/
 
-https://lloydslade85.github.io/AI-Affiliate-Manager/
-
-Publishing uses `.github/workflows/pages.yml`. The built site is also on the `gh-pages` branch. GitHub Pages has to be switched on once in the repository settings (Settings → Pages → GitHub Actions, or the `gh-pages` branch) before that URL serves the app.
+GitHub Pages publishes the `gh-pages` branch. `.github/workflows/pages.yml` builds the app. It does not publish the site while Pages is set to the `gh-pages` branch.
 
 The interface uses the Aff-Starter mark from aff-starter.com (`/img/mockup/logo.png`) and the site’s colours and type: ink `#19384c`, teal `#18aeae`, orange `#f14902`, paper `#fbfbfa`, Space Grotesk for headings, Inter for text, IBM Plex Mono for labels. Dark mode uses the same ink as the background. The public site does not publish a dark theme.
 
@@ -34,4 +32,4 @@ The interface uses the Aff-Starter mark from aff-starter.com (`/img/mockup/logo.
 - **Scenarios** cover brand onboarding, affiliate intake, outreach, matching, negotiation, proposals, pending deals, go-live, weekly numbers, payments, calls, escalation, the AM copilot, knowledge gaps, and profile edits.
 - **Desktop / Mobile** switches the preview. Mobile uses a 390px phone frame.
 - **Explanations** sit beside the mock and link into the docs.
-- **Docs & Brain** renders the knowledge base (01–19), the specification (including decisions D1–D30 and acceptance tests 1–68), the pre-OS launch plan, the streamer deal models, and the GEO taxonomy.
+- **Docs & Brain** renders the knowledge base (01–19), the specification (including decisions D1–D30 and acceptance tests 1–68), the build guide, the pre-OS launch plan, the streamer deal models, the GEO taxonomy, and the askgamblers examples.

@@ -19,8 +19,12 @@ import { Flow12 } from '../flows/Flow12'
 import { Flow13 } from '../flows/Flow13'
 import { Flow14 } from '../flows/Flow14'
 import { Flow15 } from '../flows/Flow15'
+import { Standalone } from '../flows/Standalone'
+import { Acceptance } from '../flows/Acceptance'
 
 const FLOW_VIEW: Record<string, () => JSX.Element> = {
+  S: Standalone,
+  T: Acceptance,
   '1': Flow1,
   '2': Flow2,
   '3': Flow3,

@@ -7,6 +7,8 @@ export type FlowMeta = {
 }
 
 export const FLOWS: FlowMeta[] = [
+  { id: 'S', code: 'Launch', group: 'Standalone', title: 'Before Aff-Starter OS', summary: 'DialogBrain, Telegram, the AWS launch database, and the later switch.' },
+  { id: 'T', code: 'Tests', group: 'Standalone', title: 'Acceptance tests 1–68', summary: 'Each test from the specification, with the ones that need a scene you can open.' },
   { id: '1', code: '5a', group: 'Onboarding', title: 'Brand onboarding', summary: 'Mini App and chat fallback, through the profile card Draza checks.' },
   { id: '2', code: 'J1', group: 'Affiliate journey', title: 'Inbound enquiry', summary: 'First reply with no terms, then intake, pre-checks and both summary cards.' },
   { id: '3', code: 'J2', group: 'Affiliate journey', title: 'Warm outreach', summary: 'Personalised drafts for known and dormant partners only.' },
@@ -24,4 +26,4 @@ export const FLOWS: FlowMeta[] = [
   { id: '15', code: '5b', group: 'Internal', title: 'Edits, feedback, daily summary', summary: 'One changed field, the monthly form, and every open gate.' },
 ]
 
-export const GROUPS = ['Onboarding', 'Affiliate journey', 'Live operations', 'Internal']
+export const GROUPS = ['Standalone', 'Onboarding', 'Affiliate journey', 'Live operations', 'Internal']

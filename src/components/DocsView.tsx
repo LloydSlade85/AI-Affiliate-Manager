@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { CATEGORIES, DOCS, headings, slugify, type DocCategory } from '../content/docs'
+import { CATEGORIES, DOCS, EXAMPLE_HTML, headings, slugify, type DocCategory } from '../content/docs'
 import { COUNTRIES, REGIONS } from '../data/geo'
 import { DEAL_MODELS } from '../data/dealModels'
 import { usePrefs } from '../prefs'
@@ -10,6 +10,7 @@ import { cx, TextInput } from './ui'
 const REFERENCE = [
   { id: 'deals', category: 'Reference Data' as DocCategory, title: 'TheHog streamer deal models', source: 'Deal_Models.csv' },
   { id: 'geo', category: 'Reference Data' as DocCategory, title: 'GEO taxonomy', source: 'Tier → Region → Country' },
+  { id: 'ask-html', category: 'Reference Data' as DocCategory, title: 'Example — askgamblers page', source: 'Examples / example.html' },
 ]
 
 function flatten(node: React.ReactNode): string {
@@ -113,6 +114,8 @@ export function DocsView() {
           </div>
         ) : shown.id === 'deals' ? (
           <DealReference />
+        ) : shown.id === 'ask-html' ? (
+          <iframe title="askgamblers example" className="h-[70vh] w-full rounded-2xl border border-[var(--line)] bg-white" sandbox="" srcDoc={EXAMPLE_HTML} />
         ) : (
           <GeoReference />
         )}

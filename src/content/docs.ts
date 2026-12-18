@@ -19,6 +19,11 @@ import kb18 from './docs/kb-18.md?raw'
 import kb19 from './docs/kb-19.md?raw'
 import launch from './docs/launch.md?raw'
 import spec from './docs/spec.md?raw'
+import readmeIndex from './docs/readme-index.md?raw'
+import askMd from './docs/example-askgamblers.md?raw'
+import askTg from './docs/example-askgamblers-telegram.md?raw'
+import buildGuide from './docs/build-guide.md?raw'
+import askHtml from './docs/example-askgamblers.html?raw'
 
 export type DocCategory = 'Knowledge Base' | 'Spec & Architecture' | 'Launch Plan' | 'Reference Data'
 
@@ -62,10 +67,16 @@ const markdownDocs: Omit<DocEntry, 'title'>[] = [
   { id: 'kb-18', category: 'Knowledge Base', source: 'Knowledge Base / 18 Working with the internal team', body: cleanDoc(kb18) },
   { id: 'kb-19', category: 'Knowledge Base', source: 'Knowledge Base / 19 Business case for the AM', body: cleanDoc(kb19) },
   { id: 'spec', category: 'Spec & Architecture', source: 'AI Affiliate Manager specification', body: cleanDoc(spec) },
+  { id: 'build', category: 'Spec & Architecture', source: 'Build guide for the launch', body: buildGuide },
   { id: 'launch', category: 'Launch Plan', source: 'Launch plan — pre-OS', body: cleanDoc(launch) },
+  { id: 'readme-index', category: 'Knowledge Base', source: 'README — AI Affiliate Manager', body: cleanDoc(readmeIndex) },
+  { id: 'ask-md', category: 'Reference Data', source: 'Example — askgamblers business case', body: askMd },
+  { id: 'ask-tg', category: 'Reference Data', source: 'Example — askgamblers Telegram summary', body: askTg },
 ]
 
 export const DOCS: DocEntry[] = markdownDocs.map((d) => ({ ...d, title: titleOf(d.body, d.id) }))
+
+export const EXAMPLE_HTML = askHtml
 
 export const CATEGORIES: DocCategory[] = ['Knowledge Base', 'Spec & Architecture', 'Launch Plan', 'Reference Data']
 

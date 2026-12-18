@@ -15,6 +15,8 @@ export function Flow6() {
   const [ltv, setLtv] = useState(400)
   const [decision, setDecision] = useState('')
   const [change, setChange] = useState('')
+  const [whoDecides, setWhoDecides] = useState<'brand' | 'lead'>('brand')
+  const [textReply, setTextReply] = useState('')
   const [open, setOpen] = useState(false)
   const currency = 'EUR'
   const mid = Math.round((low + high) / 2)
@@ -36,18 +38,20 @@ export function Flow6() {
           <Num label="Test fee" value={testFee} set={setTestFee} />
         </div>
         <div className="flex flex-wrap gap-2">
+          <Btn tone="choice" selected={whoDecides === 'brand'} onClick={() => { setWhoDecides('brand'); setDecision('') }}>Brand decides</Btn>
+          <Btn tone="choice" selected={whoDecides === 'lead'} onClick={() => { setWhoDecides('lead'); setDecision('The Team Lead decides this RevShare deal. The brand sees the card for information. There are no decision buttons. The AI does not approve.') }}>Team Lead decides (RevShare)</Btn>
           <Btn tone="choice" selected={ltvMode === 'given'} onClick={() => setLtvMode('given')}>Brand LTV given</Btn>
           <Btn tone="choice" selected={ltvMode === 'pending'} onClick={() => setLtvMode('pending')}>Pending per deal</Btn>
           {ltvMode === 'given' && <TextInput className="max-w-32" value={String(ltv)} onChange={(e) => setLtv(Number(e.target.value) || 0)} />}
         </div>
         <TgShell name="Aff-Starter x SpinVault (Client)" kind="Brand group · sample">
-          <CardFace eyebrow="Deal Proposal Card" title="Players needed at the value needed" actions={
+          <CardFace eyebrow="Deal Proposal Card" title="Players needed at the value needed" actions={whoDecides === 'brand' ? (
             <>
               <Btn small tone="primary" onClick={() => setDecision('Approved by a brand-side approver. The AI did not approve.')}>Approve</Btn>
               <Btn small onClick={() => setDecision('changes')}>Request changes</Btn>
               <Btn small onClick={() => setDecision('Declined by a brand-side approver.')}>Decline</Btn>
             </>
-          }>
+          ) : undefined}>
             <SampleChip />
             <p>Affiliate: NorthSea Reviews (sample). Source: northseareviews.example (SEO). Markets: DACH. Deal: Hybrid plus one-time listing fee.</p>
             <p>CPA: {currency} {cpa}. RevShare: {rs}%. Baseline: EUR 20. Listing fee: {currency} {fee.toLocaleString('en-GB')}, rank 3, Germany review page, guaranteed 30 days.</p>
@@ -66,8 +70,24 @@ export function Flow6() {
               </p>
             )}
             <p className="text-xs">{explainSum(currency, cpa, fee, low, rs)}</p>
-            {decision === 'changes' ? <TextArea value={change} onChange={(e) => setChange(e.target.value)} placeholder="What should change? One question at a time." /> : decision && <Pill tone="info">{decision}</Pill>}
-            <p className="text-xs">A text reply of approved, changes requested, or declined is recorded only from a brand-side approver.</p>
+            {decision === 'changes' ? (
+              <div className="space-y-2">
+                <TextArea value={change} onChange={(e) => setChange(e.target.value)} placeholder="What should change? One question at a time." />
+                <Btn small tone="primary" onClick={() => setDecision(`Changes recorded${change ? `: ${change}` : ''}. A revised proposal is prepared for the AM. The AI did not approve.`)}>Submit change</Btn>
+              </div>
+            ) : decision && <Pill tone="info">{decision}</Pill>}
+            {whoDecides === 'brand' && (
+              <div className="space-y-2">
+                <TextInput value={textReply} placeholder="Text reply: approved, changes requested, or declined" onChange={(e) => setTextReply(e.target.value)} />
+                <Btn small onClick={() => {
+                  const t = textReply.trim().toLowerCase()
+                  if (t.startsWith('approved')) setDecision('Text reply recorded from a brand-side approver: approved. The AI did not approve.')
+                  else if (t.includes('change')) setDecision('Text reply recorded from a brand-side approver: changes requested.')
+                  else if (t.startsWith('declined')) setDecision('Text reply recorded from a brand-side approver: declined.')
+                  else setDecision('That text is not a decision, so it is not recorded.')
+                }}>Record text reply</Btn>
+              </div>
+            )}
             <PendingBlock items={['Sweden country page not confirmed', ltvMode === 'pending' ? 'DACH SEO player value pending per deal' : ''].filter(Boolean)} />
           </CardFace>
         </TgShell>

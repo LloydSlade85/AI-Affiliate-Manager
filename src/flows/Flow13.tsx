@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CardFace } from '../components/frames'
 import { Scenario } from '../components/Scenario'
-import { Btn, Pill, SampleChip } from '../components/ui'
+import { Btn, Pill, SampleChip, TextArea } from '../components/ui'
 
 const ROLES = ['Senior AM', 'Team Lead', 'Director', 'Operations', 'Finance', 'CEO'] as const
 const PROMPTS = [
@@ -16,6 +16,9 @@ export function Flow13() {
   const [prompt, setPrompt] = useState(PROMPTS[0].id)
   const blocked = role === 'Finance' && prompt !== 'gates'
   const readOnly = role === 'CEO'
+  const [act, setAct] = useState('')
+  const [editing, setEditing] = useState(false)
+  const [editText, setEditText] = useState('')
   return (
     <Scenario id="13">
       <div className="space-y-3 p-3">
@@ -38,10 +41,17 @@ export function Flow13() {
             </ul>
           )}
           <div className="flex gap-2">
-            <Btn small tone="primary" disabled={readOnly || blocked}>Approve draft</Btn>
-            <Btn small disabled={readOnly || blocked}>Edit</Btn>
-            <Btn small disabled={readOnly || blocked}>Skip</Btn>
+            <Btn small tone="primary" disabled={readOnly || blocked} onClick={() => setAct(`Draft approved by the ${role}. Logged. It can be sent only because this role covers it.`)}>Approve draft</Btn>
+            <Btn small disabled={readOnly || blocked} onClick={() => setEditing(true)}>Edit</Btn>
+            <Btn small disabled={readOnly || blocked} onClick={() => setAct(`Draft skipped by the ${role}. Not sent.`)}>Skip</Btn>
           </div>
+          {editing && !readOnly && !blocked && (
+            <div className="space-y-2">
+              <TextArea value={editText} onChange={(e) => setEditText(e.target.value)} placeholder="Replacement draft" />
+              <Btn small tone="primary" onClick={() => { setAct(`Draft edited by the ${role}, then approved. Logged.`); setEditing(false) }}>Save edit and approve</Btn>
+            </div>
+          )}
+          {act && <Pill tone="good">{act}</Pill>}
           {(readOnly || blocked) && <Pill>Controls stay off for this role.</Pill>}
         </CardFace>
       </div>

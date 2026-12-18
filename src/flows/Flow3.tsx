@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { usePrefs } from '../prefs'
 import { CardFace, TgShell } from '../components/frames'
 import { Scenario } from '../components/Scenario'
 import { Btn, Pill, SampleChip, TextArea } from '../components/ui'
@@ -21,6 +22,7 @@ const DRAFTS = [
 export function Flow3() {
   const [rows, setRows] = useState(DRAFTS.map((d) => ({ ...d, decision: '' as '' | 'approved' | 'skipped', edit: false, text: d.text })))
   const [reply, setReply] = useState<string | null>(null)
+  const { openFlow } = usePrefs()
   return (
     <Scenario id="3">
       <div className="space-y-3 p-3">
@@ -45,7 +47,10 @@ export function Flow3() {
             <div className="rounded-2xl bg-white p-3 text-sm text-[#1d2a32] dark:bg-[#172026] dark:text-[#e7eef2]">
               <div className="font-semibold">Affiliate Intake Form · pre-filled</div>
               <p className="mt-1">Source, GEOs and traffic type are the stored values. {reply} confirms or edits them, then continues as a new qualification. Sample record.</p>
-              <div className="mt-2 flex gap-2"><Btn small tone="primary">Confirm</Btn><Btn small>Edit</Btn></div>
+              <div className="mt-2 flex gap-2">
+                <Btn small tone="primary" onClick={() => { sessionStorage.setItem('aam-prefill', reply); openFlow('2') }}>Confirm</Btn>
+                <Btn small onClick={() => { const name = reply; setReply(null); setRows(rows.map((r) => r.who === name ? { ...r, edit: true } : r)) }}>Edit</Btn>
+              </div>
             </div>
           </TgShell>
         )}

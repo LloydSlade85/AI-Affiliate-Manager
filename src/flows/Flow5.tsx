@@ -8,6 +8,8 @@ type DraftState = 'draft' | 'approved' | 'edited' | 'skipped'
 export function Flow5() {
   const [beat, setBeat] = useState(0)
   const [drafts, setDrafts] = useState<Record<string, DraftState>>({})
+  const [terms, setTerms] = useState('')
+  const [lowerFee, setLowerFee] = useState(false)
   const set = (id: string, state: DraftState) => setDrafts((d) => ({ ...d, [id]: state }))
   return (
     <Scenario id="5">
@@ -36,7 +38,13 @@ export function Flow5() {
           {beat < 1 && <Btn onClick={() => setBeat(1)}>Affiliate holds EUR 20</Btn>}
           {beat < 2 && <Btn onClick={() => setBeat(2)}>Affiliate asks EUR 250</Btn>}
         </div>
-        <CardFace eyebrow="Affiliate chat" title="Deal Terms Summary Card" actions={<><Btn small>Confirm</Btn><Btn small>Edit</Btn></>}>
+        <CardFace eyebrow="Affiliate chat" title="Deal Terms Summary Card" actions={
+            <>
+              <Btn small tone="primary" onClick={() => setTerms('Affiliate confirmed these terms. They stay a draft until the AM approves the message.')}>Confirm</Btn>
+              <Btn small onClick={() => setTerms('Edit: tell the AM which line to change. Nothing is agreed above the range.')}>Edit</Btn>
+              <Btn small onClick={() => setLowerFee(true)}>Ask for a lower first-month test fee</Btn>
+            </>
+          }>
           <KeyVal rows={[
             { k: 'Source', v: 'northseareviews.example' },
             { k: 'Markets', v: 'Germany' },
@@ -49,6 +57,8 @@ export function Flow5() {
             { k: 'Duration', v: '1–2 month capped test' },
             { k: 'Cap', v: '50 FTDs / month' },
           ]} />
+          {lowerFee && <p>Asked for a lower first-month test fee, tied to a named position. Most affiliates will not lower a flat fee. The business case covers that refusal. Nothing is agreed yet.</p>}
+          {terms && <Pill tone="good">{terms}</Pill>}
         </CardFace>
       </TgShell>
     </Scenario>

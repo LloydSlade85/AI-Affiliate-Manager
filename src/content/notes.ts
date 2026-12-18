@@ -7,6 +7,32 @@ export type FlowNotes = {
 }
 
 export const NOTES: Record<string, FlowNotes> = {
+  S: {
+    trigger: [
+      'The agent launches before Aff-Starter OS and has to work on its own.',
+      'DialogBrain is the conversation layer. Telegram is the launch channel. Records sit in the launch database on AWS.',
+    ],
+    audience: [
+      'Denys uses this to see the setup. Brands and affiliates do not see this card.',
+      'Lloyd is read-only. He is not an approver.',
+    ],
+    gates: [
+      'Teams is not a launch channel in the specification. Whether it is added later is [TBC].',
+      'D2, D14, D15, D20, D26 and D27–D30 stay open. Field mapping at the switch is [TBC].',
+    ],
+    links: [
+      { label: 'Build guide', docId: 'build' },
+      { label: 'Launch plan', docId: 'launch' },
+      { label: 'Spec section 10', docId: 'spec', hash: '10-integration-with-the-launch-database-and-aff-starter-os' },
+      { label: 'Open decisions', docId: 'spec', hash: '18-open-decisions' },
+    ],
+  },
+  T: {
+    trigger: ['The 68 acceptance tests in the specification. Open a test, then open the flow where it lives.'],
+    audience: ['Denys and the team. Affiliates and brands do not see this list.'],
+    gates: ['Every scene stays a draft. The AI does not approve, and it does not invent a rate.'],
+    links: [{ label: 'Acceptance tests', docId: 'spec', hash: '16-acceptance-tests' }],
+  },
   '1': {
     trigger: [
       'Starts in the brand Telegram group before any deal is put forward.',

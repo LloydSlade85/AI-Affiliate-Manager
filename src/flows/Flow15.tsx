@@ -12,6 +12,13 @@ export function Flow15() {
   const [markets, setMarkets] = useState('DACH, Nordics, United Kingdom, Ireland, Netherlands')
   const [note, setNote] = useState('')
   const [summary, setSummary] = useState(false)
+  const initial = { ltv: 'EUR 400', budget: 'EUR 8,000', markets: 'DACH, Nordics, United Kingdom, Ireland, Netherlands' }
+  const changed = [
+    ltv !== initial.ltv ? `player value is now ${ltv}` : '',
+    budget !== initial.budget ? `monthly affiliate spend limit is now ${budget}` : '',
+    markets !== initial.markets ? `accepted markets are now ${markets}` : '',
+    note ? 'a comment was added' : '',
+  ].filter(Boolean)
   return (
     <Scenario id="15">
       <div className="space-y-3 p-3">
@@ -50,7 +57,8 @@ export function Flow15() {
               <CardFace eyebrow="Brand group" title="Monthly Feedback Summary Card">
                 <SampleChip />
                 <p>SpinVault after this month’s check. Player value {ltv}. Spend limit {budget}. Markets: {markets}.</p>
-                <p>Changed: the fields you edited. Notes: {note || 'none'}.</p>
+                <p>Changed: {changed.length ? changed.join('; ') : 'none'}.</p>
+                <p>Notes: {note || 'none'}.</p>
                 <p className="text-xs">Changed fields are re-confirmed by the brand and re-checked by Draza. Only this card is posted in the group.</p>
               </CardFace>
             )}

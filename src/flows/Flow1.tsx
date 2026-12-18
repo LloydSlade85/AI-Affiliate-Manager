@@ -110,6 +110,8 @@ export function Flow1() {
   const [f, setF] = useState<Form>(blank)
   const [step, setStep] = useState(1)
   const [editField, setEditField] = useState<string | null>(null)
+  const [chatPart, setChatPart] = useState(0)
+  const [sectionPick, setSectionPick] = useState(false)
   const cur = curOf(f)
   const patch = (p: Partial<Form>) => setF((s) => ({ ...s, ...p }))
 
@@ -142,6 +144,7 @@ export function Flow1() {
     }))
     setF({ ...next, cards, cardIndex: 0, geoKey: next.geo.ids.join('|') })
     setStep(1)
+    setChatPart(0)
   }
 
   const card = f.cards[f.cardIndex]
@@ -165,19 +168,51 @@ export function Flow1() {
     })
     return items
   }, [f])
+  const blockers = pending.filter((item) => !item.includes('pending per deal') && !item.includes('Brand assets pending'))
+  const chatFields = ['products', 'licence', 'welcome', 'restricted', 'naming'] as const
+  const labels = ['', 'Currency', 'Website pre-fill', 'Markets', 'Traffic types', 'Commercial limits', 'Region cards', 'Offer ranges', 'Assets and approvers', 'Brand profile']
+
+  const question = (
+    <div className="space-y-3">
+      <div className="text-[11px] opacity-70">Step {step} of 9: {labels[step]}. One question. This message is edited in place.</div>
+      {step === 1 && <StepCurrency f={f} patch={patch} />}
+      {step === 2 && (
+        <StepWebsite
+          f={f}
+          cur={cur}
+          patch={patch}
+          editField={editField}
+          setEditField={setEditField}
+          only={chatFields[Math.min(chatPart, chatFields.length - 1)]}
+        />
+      )}
+      {step === 3 && <GeoPicker selection={f.geo} onChange={(geo) => patch({ geo })} />}
+      {step === 4 && <StepTraffic f={f} patch={patch} />}
+      {step === 5 && <StepLimits f={f} patch={patch} cur={cur} />}
+      {step === 6 && (
+        <RegionStep f={f} cur={cur} card={card} onCard={(c) => patch({ cards: f.cards.map((x) => x.id === c.id ? c : x) })} onIndex={(cardIndex) => patch({ cardIndex })} onCards={(cards, cardIndex) => patch({ cards, cardIndex })} />
+      )}
+      {step === 7 && <OfferStep f={f} cur={cur} rs={rs} patch={patch} />}
+      {step === 8 && <StepAssets f={f} patch={patch} />}
+      {step === 9 && (
+        <Summary f={f} cur={cur} rs={rs} pending={pending} blockers={blockers} picking={sectionPick} onPick={(n) => { setSectionPick(false); setStep(n) }} onTogglePick={() => setSectionPick((v) => !v)} />
+      )}
+    </div>
+  )
+
+  const advance = () => {
+    if (f.surface === 'chat' && step === 2 && chatPart < chatFields.length - 1) {
+      setChatPart((n) => n + 1)
+      return
+    }
+    setChatPart(0)
+    if (step < 9) setStep(step + 1)
+  }
 
   const body = (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
-        <Btn tone="choice" selected={f.surface === 'mini'} onClick={() => patch({ surface: 'mini' })}>Mini App / web form</Btn>
-        <Btn tone="choice" selected={f.surface === 'chat'} onClick={() => patch({ surface: 'chat' })}>Chat fallback</Btn>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <Btn tone="primary" onClick={loadSample}>Load sample brand: SpinVault</Btn>
-        <Btn onClick={() => { setF(blank()); setStep(1) }}>Start blank</Btn>
-      </div>
-      {step === 1 && <StepWebsite f={f} cur={cur} patch={patch} editField={editField} setEditField={setEditField} />}
-      {step === 2 && <StepCurrency f={f} patch={patch} />}
+      {step === 1 && <StepCurrency f={f} patch={patch} />}
+      {step === 2 && <StepWebsite f={f} cur={cur} patch={patch} editField={editField} setEditField={setEditField} />}
       {step === 3 && <GeoPicker selection={f.geo} onChange={(geo) => patch({ geo })} />}
       {step === 4 && <StepTraffic f={f} patch={patch} />}
       {step === 5 && <StepLimits f={f} patch={patch} cur={cur} />}
@@ -193,14 +228,16 @@ export function Flow1() {
       )}
       {step === 7 && <OfferStep f={f} cur={cur} rs={rs} patch={patch} />}
       {step === 8 && <StepAssets f={f} patch={patch} />}
-      {step === 9 && <Summary f={f} cur={cur} rs={rs} pending={pending} />}
+      {step === 9 && (
+        <Summary f={f} cur={cur} rs={rs} pending={pending} blockers={blockers} picking={sectionPick} onPick={(n) => { setSectionPick(false); setStep(n) }} onTogglePick={() => setSectionPick((v) => !v)} />
+      )}
       <WizardNav
         step={step}
         total={9}
-        label={['', 'Website pre-fill', 'Currency', 'Markets', 'Traffic types', 'Commercial limits', 'Region cards', 'Offer ranges', 'Assets and approvers', 'Brand profile'][step]}
-        onBack={step > 1 ? () => setStep(step - 1) : undefined}
-        onNext={step < 9 ? () => setStep(step + 1) : undefined}
-        onSkip={step < 9 ? () => setStep(step + 1) : undefined}
+        label={labels[step]}
+        onBack={step > 1 ? () => { setChatPart(0); setStep(step - 1) } : undefined}
+        onNext={step < 9 ? advance : undefined}
+        onSkip={step < 9 ? () => { setChatPart(0); setStep(step + 1) } : undefined}
         nextLabel={step === 8 ? 'Review summary' : 'Next'}
       />
     </div>
@@ -208,25 +245,28 @@ export function Flow1() {
 
   return (
     <Scenario id="1">
+      <div className="flex flex-wrap gap-2 p-3">
+        <Btn tone="choice" selected={f.surface === 'mini'} onClick={() => patch({ surface: 'mini' })}>Mini App / web form</Btn>
+        <Btn tone="choice" selected={f.surface === 'chat'} onClick={() => { patch({ surface: 'chat' }); setChatPart(0) }}>Chat fallback</Btn>
+        <Btn tone="primary" onClick={loadSample}>Load sample brand: SpinVault</Btn>
+        <Btn onClick={() => { setF(blank()); setStep(1); setChatPart(0) }}>Start blank</Btn>
+      </div>
       {f.surface === 'mini' ? (
-        <MiniApp title="Brand onboarding" subtitle={f.url ? f.url : 'SpinVault is a sample brand'}>
+        <MiniApp title="Brand onboarding" subtitle={f.url ? f.url : 'Currency first, then the website'}>
           {body}
         </MiniApp>
       ) : (
         <TgShell name="Aff-Starter x SpinVault (Client)" kind="One message, edited in place · sample group">
-          <Bubble side="out" who="AI Affiliate Manager">
-            <div className="text-[11px] opacity-70">This single message is edited as the brand answers. The group is not flooded.</div>
-            {body}
-          </Bubble>
+          <Bubble side="out" who="AI Affiliate Manager">{question}</Bubble>
         </TgShell>
       )}
     </Scenario>
   )
 }
 
-function StepWebsite({ f, cur, patch, editField, setEditField }: { f: Form; cur: string; patch: (p: Partial<Form>) => void; editField: string | null; setEditField: (s: string | null) => void }) {
+function StepWebsite({ f, cur, patch, editField, setEditField, only }: { f: Form; cur: string; patch: (p: Partial<Form>) => void; editField: string | null; setEditField: (s: string | null) => void; only?: string }) {
   const read = () => {
-    const sample = /spinvault/i.test(f.url) || f.url === ''
+    const sample = /spinvault/i.test(f.url)
     if (sample) {
       const s = spinVault()
       patch({ url: s.url, products: s.products, licence: s.licence, welcome: s.welcome, restricted: s.restricted, naming: s.naming, confirmed: {} })
@@ -246,6 +286,8 @@ function StepWebsite({ f, cur, patch, editField, setEditField }: { f: Form; cur:
           <TextInput value={String(f[key] ?? '')} onChange={(e) => patch({ [key]: e.target.value } as Partial<Form>)} />
           <Btn tone="primary" onClick={() => { patch({ confirmed: { ...f.confirmed, [key]: true } }); setEditField(null) }}>Confirm</Btn>
         </div>
+      ) : !String(f[key] || '') ? (
+        <TextInput className="mt-2" placeholder="Enter it" value="" onChange={(e) => patch({ [key]: e.target.value } as Partial<Form>)} />
       ) : (
         <div className="mt-1 flex flex-wrap items-center gap-2">
           <div className="text-sm">{displayFact(key, f, cur)}</div>
@@ -257,20 +299,20 @@ function StepWebsite({ f, cur, patch, editField, setEditField }: { f: Form; cur:
   )
   return (
     <div className="space-y-3">
-      <TextInput value={f.url} placeholder="Brand website URL" onChange={(e) => patch({ url: e.target.value })} />
-      <Btn onClick={read}>Check website and pre-fill</Btn>
-      <p className="text-xs text-[var(--muted)]">Sample check for spinvault.example. Any other URL leaves the facts blank for the brand to enter. Nothing is used until it is confirmed.</p>
-      {row('products', 'Products')}
-      {row('licence', 'Licence footer')}
-      {row('welcome', `Welcome bonus minimum deposit (${cur})`)}
-      {row('restricted', 'Restricted countries')}
-      <div className="rounded-xl border border-[var(--line)] p-3">
+      {(!only || only === 'url') && <TextInput value={f.url} placeholder="Brand website URL" onChange={(e) => patch({ url: e.target.value })} />}
+      {(!only || only === 'url') && <Btn onClick={read}>Check website and pre-fill</Btn>}
+      {(!only) && <p className="text-xs text-[var(--muted)]">Sample check for spinvault.example. Any other URL leaves the facts blank. Nothing is used until it is confirmed. Currency was chosen in the previous step.</p>}
+      {(!only || only === 'products') && row('products', 'Products')}
+      {(!only || only === 'licence') && row('licence', 'Licence footer')}
+      {(!only || only === 'welcome') && row('welcome', `Welcome bonus minimum deposit (${cur})`)}
+      {(!only || only === 'restricted') && row('restricted', 'Restricted countries')}
+      {(!only || only === 'naming') && <div className="rounded-xl border border-[var(--line)] p-3">
         <div className="text-xs text-[var(--muted)]">May the brand be named to affiliates?</div>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Btn tone="choice" selected={f.naming === 'yes'} onClick={() => patch({ naming: 'yes', confirmed: { ...f.confirmed, naming: true } })}>Yes</Btn>
           <Btn tone="choice" selected={f.naming === 'no'} onClick={() => patch({ naming: 'no', confirmed: { ...f.confirmed, naming: true } })}>No</Btn>
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -448,8 +490,9 @@ function StepAssets({ f, patch }: { f: Form; patch: (p: Partial<Form>) => void }
   )
 }
 
-function Summary({ f, cur, rs, pending }: { f: Form; cur: string; rs: number; pending: string[] }) {
-  const [done, setDone] = useState(f.profileConfirmed)
+function Summary({ f, cur, rs, pending, blockers, picking, onPick, onTogglePick }: { f: Form; cur: string; rs: number; pending: string[]; blockers: string[]; picking: boolean; onPick: (step: number) => void; onTogglePick: () => void }) {
+  const [done, setDone] = useState(false)
+  const sections = ['Currency', 'Website pre-fill', 'Markets', 'Traffic types', 'Commercial limits', 'Region cards', 'Offer ranges', 'Assets and approvers']
   return (
     <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] p-3">
       <div className="flex items-center gap-2"><div className="text-xs font-semibold uppercase tracking-wider">Brand Profile Summary Card</div><SampleChip /></div>
@@ -485,12 +528,20 @@ function Summary({ f, cur, rs, pending }: { f: Form; cur: string; rs: number; pe
       ))}
       <PendingBlock items={pending} />
       {!done ? (
-        <div className="flex gap-2">
-          <Btn tone="primary" onClick={() => setDone(true)}>Confirm Brand Profile</Btn>
-          <Btn onClick={() => undefined}>Edit</Btn>
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-2">
+            <Btn tone="primary" disabled={blockers.length > 0} onClick={() => setDone(true)}>Confirm Brand Profile</Btn>
+            <Btn onClick={onTogglePick}>Edit</Btn>
+          </div>
+          {blockers.length > 0 && <p className="text-sm">Required sections are still open. The profile is not sent to Draza. No deals go forward.</p>}
+          {picking && (
+            <div className="grid gap-2">
+              {sections.map((label, i) => <Btn key={label} onClick={() => onPick(i + 1)}>{label}</Btn>)}
+            </div>
+          )}
         </div>
       ) : (
-        <Pill tone="good">Confirmed — Sent to Operations Manager (Draza) for check</Pill>
+        <Pill tone="good">{pending.some((item) => item.includes('Brand assets pending')) ? 'Confirmed — sent to Draza for check. Deals stay gated until assets are received and Draza has checked the profile.' : 'Confirmed — sent to Draza for check. No deals go forward until Draza has checked it.'}</Pill>
       )}
     </div>
   )

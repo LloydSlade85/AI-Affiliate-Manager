@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { DEAL_MODELS, STREAM_PLACEMENTS } from '../data/dealModels'
 import { collapse, emptyGeo, namesInOrder, resolveGeoText, type GeoSelection } from '../data/geo'
 import { GeoPicker } from '../components/GeoPicker'
@@ -42,6 +42,20 @@ export function Flow2() {
   const [fees, setFees] = useState<Record<string, string>>({})
   const [placement, setPlacement] = useState({ rank: '3', pages: 'Germany and Sweden review pages', above: 'Two sample international brands', hold: 'Guaranteed, 30 days', traffic: 'Sample: 18,000 visits / month on those pages', contract: '1 month, 7 days notice', drop: 'Make-good: position kept for another month', exposure: 'Homepage logo plus the GEO page', period: '30 days' })
   const [model, setModel] = useState(DEAL_MODELS[0].id)
+  const [streamerPay, setStreamerPay] = useState({ fee: '', cpa: '', rs: '', cashout: '' })
+  const [summaryNote, setSummaryNote] = useState('')
+  useEffect(() => {
+    const who = sessionStorage.getItem('aam-prefill')
+    if (!who) return
+    sessionStorage.removeItem('aam-prefill')
+    setKind('seo')
+    setSource(who === 'ReelDaily' ? 'https://reeldaily.example' : 'https://nordicbonus.example')
+    setContact(who)
+    setGeo(resolveGeoText(who === 'ReelDaily' ? 'DACH' : 'Nordics').selection)
+    setChecked(true)
+    setSurface('mini')
+    setStep(1)
+  }, [])
   const [wagering, setWagering] = useState('')
   const [upfront, setUpfront] = useState<'yes' | 'no' | ''>('')
   const [upfrontDetail, setUpfrontDetail] = useState('')
@@ -100,30 +114,38 @@ export function Flow2() {
 
   const form = (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-2">
+      {surface === 'mini' && <div className="flex flex-wrap gap-2">
         <Btn tone="choice" selected={surface === 'mini'} onClick={() => setSurface('mini')}>Mini App / web form</Btn>
-        <Btn tone="choice" selected={surface === 'chat'} onClick={() => setSurface('chat')}>Chat fallback</Btn>
-      </div>
-      <div className="grid gap-2">
+        <Btn tone="choice" selected={false} onClick={() => setSurface('chat')}>Chat fallback</Btn>
+      </div>}
+      {surface === 'mini' && <div className="grid gap-2">
         <Btn tone="choice" selected={kind === 'seo'} onClick={() => apply('seo')}>SEO Review Site</Btn>
         <Btn tone="choice" selected={kind === 'streamer'} onClick={() => apply('streamer')}>Streamer</Btn>
         <Btn tone="choice" selected={kind === 'listing'} onClick={() => apply('listing')}>Listing / Flat Fee Site</Btn>
         <Btn tone="choice" selected={kind === 'blank'} onClick={() => apply('blank')}>Start blank</Btn>
-      </div>
-      <div className="text-xs text-[var(--muted)]">Step {step} of 6</div>
+      </div>}
+      <div className="text-xs text-[var(--muted)]">{surface === 'chat' ? `Question ${step} of 6` : `Step ${step} of 6`}</div>
       {step === 1 && (
         <div className="space-y-2">
           <TextInput value={source} onChange={(e) => { setSource(e.target.value); setChecked(false) }} placeholder="Site URL or channel handle" />
           <Btn onClick={() => setChecked(true)}>Run sample lookup</Btn>
-          {checked && kind !== 'blank' && (
+          {checked && !source && <p className="text-sm">No URL or handle, so the lookup is not run.</p>}
+          {checked && source && !/northseareviews|kaistreams|slotindex/i.test(source) && (
+            <p className="text-sm">Not in the launch database. Live pages: not checked. Semrush: not checked. Nothing is estimated.</p>
+          )}
+          {checked && /northseareviews|kaistreams|slotindex/i.test(source) && (
             <div className="space-y-2 rounded-xl border border-[var(--line)] p-3 text-sm">
               <div className="flex gap-2"><SampleChip /> <span>Database, live page and Semrush checks are sample results.</span></div>
-              <div>Known source: {kind === 'streamer' ? 'Streamer / Community' : kind === 'listing' ? 'Comparison / Listing' : 'SEO site'}.</div>
+              <div>Known source: {/kaistreams/i.test(source) ? 'Streamer / Community' : /slotindex/i.test(source) ? 'Comparison / Listing' : 'SEO site'}.</div>
               {site && <div>Sample Semrush: Germany 42%, Sweden 18%, United Kingdom 22%, Canada 8%.</div>}
               {site && <Pill tone="warn">United Kingdom is a strong unclaimed GEO.</Pill>}
               {site && includeUk === '' && (
                 <div className="grid grid-cols-2 gap-2">
-                  <Btn onClick={() => setIncludeUk('yes')}>Include UK players</Btn>
+                  <Btn onClick={() => {
+                    const extra = resolveGeoText('United Kingdom').selection.ids
+                    setGeo((g) => ({ ...g, worldwide: false, echo: undefined, ids: [...new Set([...g.ids, ...extra])] }))
+                    setIncludeUk('yes')
+                  }}>Include UK players</Btn>
                   <Btn onClick={() => setIncludeUk('no')}>Do not include UK</Btn>
                 </div>
               )}
@@ -200,12 +222,25 @@ export function Flow2() {
             onToggle={(id) => setShapes((s) => s.includes(id) ? s.filter((x) => x !== id) : [...s, id])}
           />
           {shapes.map((id) => (
-            <TextInput key={id} placeholder={`${id} amount in ${currency}`} value={fees[id] ?? ''} onChange={(e) => setFees({ ...fees, [id]: e.target.value })} />
+            <label key={id} className="block text-xs text-[var(--muted)]">
+              {{ rs: 'RevShare %', cpa: `CPA (${currency})`, hybrid: `Hybrid (${currency})`, flat: `Flat / exposure fee (${currency})`, listing: `One-time listing fee (${currency})` }[id]}
+              <TextInput value={fees[id] ?? ''} onChange={(e) => setFees({ ...fees, [id]: e.target.value })} />
+            </label>
           ))}
           {(shapes.includes('flat') || shapes.includes('listing') || kind === 'listing') && (
             <div className="space-y-2">
-              {(['rank', 'pages', 'above', 'hold', 'traffic', 'contract', 'drop', 'exposure', 'period'] as const).map((key) => (
-                <TextInput key={key} value={placement[key]} placeholder={key} onChange={(e) => setPlacement({ ...placement, [key]: e.target.value })} />
+              {([
+                ['rank', 'Exact rank'],
+                ['pages', 'Pages'],
+                ['above', 'Brands above'],
+                ['hold', 'Guaranteed or rotating, and for how long'],
+                ['traffic', 'Traffic and clicks'],
+                ['contract', 'Contract and notice'],
+                ['drop', 'Drop protection'],
+                ['exposure', 'Site exposure included with the listing fee'],
+                ['period', 'Period for that exposure'],
+              ] as const).map(([key, label]) => (
+                <label key={key} className="block text-xs text-[var(--muted)]">{label}<TextInput value={placement[key]} onChange={(e) => setPlacement({ ...placement, [key]: e.target.value })} /></label>
               ))}
             </div>
           )}
@@ -222,13 +257,31 @@ export function Flow2() {
                 )}
               </button>
               {m.undefinedModel && (
-                <label className="mt-2 block text-xs text-[var(--muted)]">
-                  Describe the wagering model
-                  <TextArea className="mt-1" value={wagering} onChange={(e) => { setWagering(e.target.value); setModel(m.id) }} placeholder="In the streamer's words. No terms are invented." />
-                </label>
+                <div className="mt-2 text-xs">
+                  <Pill tone="warn">[TBC]</Pill>
+                  <p className="mt-1 text-[var(--muted)]">The tracker row “{m.trackerName}” does not define this model. No amounts are invented.</p>
+                  <TextArea className="mt-1" value={wagering} onChange={(e) => { setWagering(e.target.value); setModel(m.id) }} placeholder="What the streamer said, in their words" />
+                </div>
               )}
             </div>
           ))}
+          <ChoiceGrid columns={3} options={['EUR', 'USD', 'GBP', 'USDT'].map((id) => ({ id, label: id }))} value={currency} onChange={setCurrency} />
+          {model === 'fee-revshare' && (
+            <div className="space-y-2">
+              <label className="block text-xs">Fee per stream ({currency})<TextInput value={streamerPay.fee} onChange={(e) => setStreamerPay({ ...streamerPay, fee: e.target.value })} /></label>
+              <label className="block text-xs">RevShare %<TextInput value={streamerPay.rs} onChange={(e) => setStreamerPay({ ...streamerPay, rs: e.target.value })} /></label>
+            </div>
+          )}
+          {model === 'cpa-revshare' && (
+            <div className="space-y-2">
+              <label className="block text-xs">CPA ({currency})<TextInput value={streamerPay.cpa} onChange={(e) => setStreamerPay({ ...streamerPay, cpa: e.target.value })} /></label>
+              <label className="block text-xs">RevShare %<TextInput value={streamerPay.rs} onChange={(e) => setStreamerPay({ ...streamerPay, rs: e.target.value })} /></label>
+            </div>
+          )}
+          {model === 'withdrawable' && (
+            <label className="block text-xs">Monthly maximum cash-out ({currency})<TextInput value={streamerPay.cashout} onChange={(e) => setStreamerPay({ ...streamerPay, cashout: e.target.value })} /></label>
+          )}
+          {model === 'wagering' && <p className="text-xs">[TBC] No fee, CPA, RevShare or cash-out field is defined for this model.</p>}
           <div className="grid grid-cols-2 gap-2">
             <Btn tone="choice" selected={upfront === 'yes'} onClick={() => setUpfront('yes')}>Upfront payment: Yes</Btn>
             <Btn tone="choice" selected={upfront === 'no'} onClick={() => setUpfront('no')}>Upfront payment: No</Btn>
@@ -254,16 +307,19 @@ export function Flow2() {
       )}
       {step === 6 && (
         <div className="space-y-3">
-          <CardFace eyebrow="Affiliate chat" title="Qualification Summary Card" actions={<><Btn small>Confirm</Btn><Btn small>Edit</Btn></>}>
+          <CardFace eyebrow="Affiliate chat" title="Qualification Summary Card" actions={<><Btn small tone="primary" onClick={() => setSummaryNote('Affiliate confirmed the summary. Checks stay on the internal card.')}>Confirm</Btn><Btn small onClick={() => { setSummaryNote(''); setStep(1) }}>Edit</Btn></>}>
             <KeyVal rows={[
               { k: 'Source', v: source || '—' },
-              { k: 'Type', v: kind === 'streamer' ? 'Streamer' : kind === 'listing' ? 'Listing site' : 'SEO review site' },
+              { k: 'Type', v: kind === 'seo' ? 'SEO review site' : kind === 'streamer' ? 'Streamer' : kind === 'listing' ? 'Listing site' : 'Not set' },
               { k: 'Markets', v: collapse(geo) || '—' },
-              { k: 'Local licence', v: local === 'yes' ? `Only in ${localMarkets.join(', ') || 'none selected'}` : local === 'no' ? 'No' : '—' },
+              { k: 'Brands accepted', v: countries.map((c) => `${c}: ${local === 'yes' && localMarkets.includes(c) ? 'regulated only' : 'regulated and unregulated'}`).join('; ') || '—' },
+              { k: 'Pages', v: countries.map((c) => `${c}: ${pages[c] === 'confirmed' ? (c === 'Canada' ? 'confirmed, main list is international; Ontario is the licensed list' : 'confirmed') : 'not confirmed'}`).join('; ') || '—' },
               { k: 'FTDs', v: ftd },
+              { k: 'Deal', v: !site ? `${DEAL_MODELS.find((m) => m.id === model)?.name}. ${currency} fee ${streamerPay.fee || '—'}, CPA ${streamerPay.cpa || '—'}, RevShare ${streamerPay.rs || '—'}%, cash-out ${streamerPay.cashout || '—'}` : shapes.map((id) => `${id} ${fees[id] || '—'}`).join(', ') || '—' },
               { k: 'Track record', v: proof === 'received' ? 'Received' : 'Missing' },
-              { k: 'Contact', v: `${contact} · ${channel}` },
+              { k: 'Contact', v: `${contact || '—'} · ${channel}` },
             ]} />
+            {summaryNote && <Pill tone="good">{summaryNote}</Pill>}
             <p className="text-xs">Still needed from the affiliate is listed below. Checks are not on this card.</p>
             <PendingBlock items={pending.filter((p) => p.includes('page') || p.includes('Track') || p.includes('exposure'))} />
           </CardFace>
@@ -296,15 +352,18 @@ export function Flow2() {
           <Bubble side="out" who="AI Affiliate Manager">
             Hey {contact || 'there'}, thanks for reaching out. This is the Aff-Starter affiliate team. We work with casino and sportsbook brands, crypto and fiat. Share your site or channel, the GEOs you cover and the traffic you run, and I’ll see which brands fit. I can’t quote a CPA before that.
             <div className="mt-2 flex flex-wrap gap-2">
-              <Btn small tone="primary">Open intake form</Btn>
-              <Btn small>Answer in chat</Btn>
+              <Btn small tone="primary" onClick={() => setSurface('mini')}>Open intake form</Btn>
+              <Btn small onClick={() => { setSurface('chat'); setStep(1) }}>Answer in chat</Btn>
             </div>
             <DraftBar hasNumber={false} state={draft} onChange={setDraft} />
           </Bubble>
         </TgShell>
         {surface === 'mini' ? <MiniApp title="Affiliate intake" subtitle="Sample affiliates only">{form}</MiniApp> : (
           <TgShell name={contact || 'Affiliate'} kind="One question, edited in place">
-            <Bubble side="out" who="AI Affiliate Manager">{form}</Bubble>
+            <Bubble side="out" who="AI Affiliate Manager">
+              <div className="text-[11px] opacity-70">Question {step} of 6. This message is edited in place.</div>
+              {form}
+            </Bubble>
           </TgShell>
         )}
       </div>

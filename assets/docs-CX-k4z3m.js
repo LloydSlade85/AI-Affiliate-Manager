@@ -448,7 +448,7 @@ Each stage says what the AI Affiliate Manager does, what it needs, and where a p
 - Build the business case for the AM (see 19 Business case for the AM): the deal in one line, the verdict, what was checked, the maths written out, the one question for the brand, risks, and what is still needed before anything is paid.
 - Flat, listing or fixed fee: ask the affiliate for a lower first-month test fee, tied to a named position. Most affiliates will not lower a flat fee, so the business case also covers the refusal: what the full fee needs at the low end of the affiliate's FTD claim, and the fallback options (a 1-month term with no renewal commitment; the fee paid at month end rather than upfront; a make-good if delivered FTDs fall below an agreed level; or go ahead only if the brand's player value covers the full fee at the low end of the claim; otherwise Send to a person or Don't proceed).
 - Send the draft proposal and the business case to the brand's AM. The AM receives the business case as a Business Case Card: a short summary plus the full case, with pending items listed (see 18 Working with the internal team). The AM checks and submits it.
-- Brand group approval: the proposal goes to the brand in its Telegram group as a Deal Proposal Card (see 17 Working with client brands). Where the brand decides the deal (03 Deal types, rules and approval limits), the card has separate buttons: Approve, Request changes, Decline. The brand can also reply in text: approved, changes requested, or declined. Where the Team Lead decides, the brand sees the card for information, without decision buttons.
+- Brand group approval: the proposal goes to the brand in its Telegram group and in Microsoft Teams as a Deal Proposal Card (see 17 Working with client brands). Where the brand decides the deal (03 Deal types, rules and approval limits), the card has separate buttons: Approve, Request changes, Decline. The brand can also reply in text: approved, changes requested, or declined. Where the Team Lead decides, the brand sees the card for information, without decision buttons.
 - Tell the affiliate the proposal is with the team for approval. Never say it is approved.
 - Say flat, listing and fixed fees need the brand's approval, that the team will reply within 2 business days (CET), and, where it applies, that the deal may start as a first-month test.
 - Never reveal benchmarks or the internal check to the affiliate.
@@ -909,7 +909,7 @@ Staff personal contact details are not part of this knowledge base.
 | Verdict | The deal-check outcome: Proceed, Proceed as a test (with changes), Send to a person, or Don't proceed |
 | Draft | A message the AI prepares that a person approves before it goes out |
 | Brand profile | The details held for one brand: basics and accepted markets, player economics, deal limits, affiliate rules, assets and brand-side approvers |
-| Brand group | The Telegram group where one client brand talks to the AI Affiliate Manager |
+| Brand group | The Telegram group, and the Microsoft Teams conversation, where one client brand talks to the AI Affiliate Manager |
 | Business case | The internal note the AI sends the AM with each deal proposal: the maths and the reasoning behind its recommendation, including the case where the affiliate will not lower a fee |
 | Launch database | The database on AWS that holds brands, affiliates, deals, checks, approvals and messages until Aff-Starter OS is live |
 `,Xu=`# 15 Platform and compliance notes
@@ -957,7 +957,7 @@ Client brands talk to the AI Affiliate Manager in one Telegram group per brand a
 - Brand and deal records are kept in the launch database until Aff-Starter OS is live, then Aff-Starter OS.
 
 ## Onboarding a brand
-Each brand is onboarded before the AI puts deals forward for it. Onboarding is run by the AI in the brand's Telegram group, and onboarding questions go to the Operations Manager (Draza).
+Each brand is onboarded before the AI puts deals forward for it. Onboarding is run by the AI in the brand's Telegram group and in Microsoft Teams, and onboarding questions go to the Operations Manager (Draza).
 
 ### How the brand gives its details
 When onboarding starts in the brand's Telegram group, the AI offers two ways to give the details:
@@ -1137,7 +1137,7 @@ If the brand changes a field after it has confirmed the profile, only that field
 
 ### Before the AI puts deals forward
 1. The AI collects the full brand profile. A player value answered "Not sure yet" counts as collected and stays pending per deal (see Not sure yet, pending items and assets).
-2. The brand confirms the profile in its Telegram group.
+2. The brand confirms the profile in its Telegram group or in Microsoft Teams.
 3. The Operations Manager (Draza) checks the confirmed profile.
 4. Only after that check does the AI put deals forward for the brand.
 
@@ -1848,7 +1848,7 @@ At launch the channels are Telegram and Microsoft Teams for brands and the team.
 |---|---|---|---|
 | AI Affiliate Manager | Affiliates | Draft mode for replies; agentic for proposal preparation | knowledge.query, contacts, ai_tags, tasks, reminders, handoff, launch database integration (later Aff-Starter OS), read tools plus draft proposal and note writes only |
 | Internal Copilot | Affiliates | agentic, member rights (answers each person with their own rights) | Same reads, no send tools |
-| Brand Liaison | Affiliates workspace, brand Telegram groups | ai_assisted, draft-only | knowledge.query, handoff, launch database (later Aff-Starter OS) read tools for that client only |
+| Brand Liaison | Affiliates workspace, brand Telegram groups and Teams | ai_assisted, draft-only | knowledge.query, handoff, launch database (later Aff-Starter OS) read tools for that client only |
 | Meeting notes (optional) | Affiliates | Meeting bot, transcription only | calls tools |
 
 - Prompts are kept as prompt blocks with history and restore (prompts.blocks_update, prompt_history, prompt_restore), so every change can be rolled back.
@@ -2237,7 +2237,7 @@ Folder for the AI Affiliate Manager: an Aff-Starter affiliate manager agent powe
 | DRAFT - 14 Glossary.md | Terms |
 | DRAFT - 15 Platform and compliance notes.md | Streaming platform rules; Telegram group naming |
 | DRAFT - 16 Open questions the AI must not answer yet.md | Questions handed to a person until answered |
-| DRAFT - 17 Working with client brands.md | Brand onboarding, tone, tasks, limits, escalation and templates for client brands in their Telegram groups |
+| DRAFT - 17 Working with client brands.md | Brand onboarding, tone, tasks, limits, escalation and templates for client brands in their Telegram groups and in Microsoft Teams |
 | DRAFT - 18 Working with the internal team.md | What the team receives, reply formats, role-based access, who approves what |
 | DRAFT - 19 Business case for the AM.md | The business case sent to the AM with each deal proposal: template and rules |
 `,rh=`# Business case for the AM: example / test

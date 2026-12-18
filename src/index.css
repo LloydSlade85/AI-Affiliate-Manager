@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f3efe4;
+  --bg-elev: #fffdf8;
+  --ink: #1c1914;
+  --muted: #5f584c;
+  --line: #e3d9c6;
+  --accent: #0d6b54;
+  --accent-ink: #f4fff9;
+  --brass: #a86420;
+  --good: #0d6b54;
+  --warn: #8a5a00;
+  --bad: #9d2c2c;
+  --mock: #f7f1e6;
+  --shadow: 0 18px 50px rgba(48, 36, 16, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #10130f;
+  --bg-elev: #191d16;
+  --ink: #f4f0e6;
+  --muted: #b7b09f;
+  --line: #2d3328;
+  --accent: #3dce9b;
+  --accent-ink: #06281c;
+  --brass: #e2a45c;
+  --good: #3dce9b;
+  --warn: #e2a45c;
+  --bad: #ffb4b4;
+  --mock: #0d100c;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 0% -10%, rgba(13, 107, 84, 0.08), transparent 50%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 460;
+}
+
+.dark body {
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(61, 206, 155, 0.08), transparent 45%),
+    var(--bg);
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+::selection { background: rgba(13, 107, 84, 0.22); }
+
+.app-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+.prose-docs { font-size: 15px; line-height: 1.6; }
+.prose-docs h1 { font-family: Fraunces, serif; font-size: 2rem; line-height: 1.15; margin: 0 0 0.8rem; }
+.prose-docs h2 { font-family: Fraunces, serif; font-size: 1.35rem; margin: 1.6rem 0 0.5rem; scroll-margin-top: 5rem; }
+.prose-docs h3 { font-size: 1.05rem; font-weight: 640; margin: 1.2rem 0 0.4rem; scroll-margin-top: 5rem; }
+.prose-docs p { margin: 0.55rem 0; }
+.prose-docs ul, .prose-docs ol { margin: 0.4rem 0 0.7rem; padding-left: 1.2rem; }
+.prose-docs li { margin: 0.2rem 0; }
+.prose-docs a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-docs table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0.8rem 0 1rem; display: block; overflow-x: auto; }
+.prose-docs th, .prose-docs td { border: 1px solid var(--line); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.prose-docs th { background: color-mix(in srgb, var(--accent) 8%, var(--bg-elev)); }
+.prose-docs code { font-size: 0.86em; background: color-mix(in srgb, var(--ink) 6%, transparent); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.prose-docs hr { border: 0; border-top: 1px solid var(--line); margin: 1.2rem 0; }
+.prose-docs blockquote { margin: 0.6rem 0; padding-left: 0.8rem; border-left: 3px solid var(--brass); color: var(--muted); }
+
+.mock-surface {
+  background: var(--mock);
+  color: var(--ink);
+}

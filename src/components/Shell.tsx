@@ -53,7 +53,7 @@ export function Shell() {
             {p.navOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
           <div className="mr-2 flex min-w-0 items-center gap-2">
-            <img src={`${import.meta.env.BASE_URL}aff-starter-logo.png`} alt="Aff-Starter" className="h-9 w-auto" />
+            <img src={`${import.meta.env.BASE_URL}aff-starter-logo-white.png`} alt="Aff-Starter" className="h-9 w-auto" />
             <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#78d2d5]">AI Affiliate Manager</div>
           </div>
           <div className="flex rounded-full border border-[var(--line)] p-0.5">

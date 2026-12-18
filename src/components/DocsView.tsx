@@ -8,9 +8,9 @@ import { usePrefs } from '../prefs'
 import { cx, TextInput } from './ui'
 
 const REFERENCE = [
-  { id: 'deals', category: 'Reference Data' as DocCategory, title: 'TheHog streamer deal models', source: 'Deal_Models.csv' },
+  { id: 'deals', category: 'Reference Data' as DocCategory, title: 'Streamer deal models', source: 'Four streamer deal models' },
   { id: 'geo', category: 'Reference Data' as DocCategory, title: 'GEO taxonomy', source: 'Tier → Region → Country' },
-  { id: 'ask-html', category: 'Reference Data' as DocCategory, title: 'Example — askgamblers page', source: 'Examples / example.html' },
+  { id: 'ask-html', category: 'Reference Data' as DocCategory, title: 'Example — askgamblers page', source: 'Sample askgamblers page' },
 ]
 
 function flatten(node: React.ReactNode): string {
@@ -127,7 +127,7 @@ export function DocsView() {
 function DealReference() {
   return (
     <div className="prose-docs">
-      <h1>TheHog streamer deal models</h1>
+      <h1>Streamer deal models</h1>
       <p>Four streamer deal models. The wagering based model is [TBC]: no balance type, commitment, earning method or KPIs are defined for it. The intake form takes the streamer's own words for that model.</p>
       <div className="not-prose overflow-x-auto">
         <table className="w-full border-collapse text-sm">

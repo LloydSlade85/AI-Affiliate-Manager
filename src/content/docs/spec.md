@@ -298,7 +298,7 @@ At launch the channels are Telegram and Microsoft Teams for brands and the team.
 |---|---|---|---|
 | AI Affiliate Manager | Affiliates | Draft mode for replies; agentic for proposal preparation | knowledge.query, contacts, ai_tags, tasks, reminders, handoff, launch database integration (later Aff-Starter OS), read tools plus draft proposal and note writes only |
 | Internal Copilot | Affiliates | agentic, member rights (answers each person with their own rights) | Same reads, no send tools |
-| Brand Liaison | Affiliates workspace, brand Telegram groups | ai_assisted, draft-only | knowledge.query, handoff, launch database (later Aff-Starter OS) read tools for that client only |
+| Brand Liaison | Affiliates workspace, brand Telegram groups and Teams | ai_assisted, draft-only | knowledge.query, handoff, launch database (later Aff-Starter OS) read tools for that client only |
 | Meeting notes (optional) | Affiliates | Meeting bot, transcription only | calls tools |
 
 - Prompts are kept as prompt blocks with history and restore (prompts.blocks_update, prompt_history, prompt_restore), so every change can be rolled back.

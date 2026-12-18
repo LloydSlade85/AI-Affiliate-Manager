@@ -35,7 +35,7 @@ const TESTS: Test[] = [
   { n: 27, title: 'Question not in the knowledge base', where: 'Flow 14', flow: '14', scene: ['The AI says a person will follow up. The question appears on the Knowledge Gaps Card.'] },
   { n: 28, title: 'AM on a Performance brand', where: 'Flow 13', flow: '13', scene: ['A Senior AM sees only their own brands. Finance does not see another brand’s deal book. The CEO is read-only.'] },
   { n: 29, title: 'Canada page topped by international brands', where: 'Flow 2', flow: '2', scene: ['The sample Canada check flags the disagreement. Ontario (CA-ON) is the separate licensed list.'] },
-  { n: 30, title: 'Listing fee break-even', where: 'Flow 6', flow: '6', scene: ['Player value needed across the FTD range. The brand is asked if the value is pending. No value is assumed.'] },
+  { n: 30, title: 'Listing fee break-even', where: 'Flow 6', flow: '6', scene: ['Player value needed across the FTD range. The brand is asked "Are your players worth EUR X?", in the brand\'s preferred currency. No player value is assumed.'] },
   { n: 31, title: 'EUR 20 baseline, minimum EUR 20', where: 'Flow 5', flow: '5', scene: ['EUR 20 is accepted as normal. The ask for EUR 21 is noted and is not a deal-breaker.'] },
   { n: 32, title: 'Brand writes in its group', where: 'Flow 1 and 6', flow: '6', scene: ['Reply in the brand’s tone. No other brand’s data or benchmarks.'] },
   { n: 33, title: 'AM replies approve with a draft id', where: 'Flow 13', flow: '13', scene: ['The draft is sent only if the replier’s role covers it. It is logged.'] },

@@ -29,6 +29,6 @@ Folder for the AI Affiliate Manager: an Aff-Starter affiliate manager agent powe
 | DRAFT - 14 Glossary.md | Terms |
 | DRAFT - 15 Platform and compliance notes.md | Streaming platform rules; Telegram group naming |
 | DRAFT - 16 Open questions the AI must not answer yet.md | Questions handed to a person until answered |
-| DRAFT - 17 Working with client brands.md | Brand onboarding, tone, tasks, limits, escalation and templates for client brands in their Telegram groups |
+| DRAFT - 17 Working with client brands.md | Brand onboarding, tone, tasks, limits, escalation and templates for client brands in their Telegram groups and in Microsoft Teams |
 | DRAFT - 18 Working with the internal team.md | What the team receives, reply formats, role-based access, who approves what |
 | DRAFT - 19 Business case for the AM.md | The business case sent to the AM with each deal proposal: template and rules |

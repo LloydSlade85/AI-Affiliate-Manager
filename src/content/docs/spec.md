@@ -55,9 +55,9 @@ At launch, client brands talk to the AI in one Telegram group per brand and in M
 
 | User | How they use the AI AM |
 |---|---|
-| Affiliates (primary) | Talk to it on Telegram, or on the channel they already use with the team |
-| Brand people (clients) | Talk to it in one Telegram group per brand: onboarding, deal proposals for approval, weekly results, approval reminders (knowledge base 17) |
-| Senior AM / Junior AM | Approve, edit or reject drafts by reply in Telegram, take over conversations, submit proposals the AI prepared (knowledge base 18) |
+| Affiliates (primary) | Talk to it on Telegram and in Microsoft Teams |
+| Brand people (clients) | Talk to it in one Telegram group per brand and in Microsoft Teams: onboarding, deal proposals for approval, weekly results, approval reminders (knowledge base 17) |
+| Senior AM / Junior AM | Approve, edit or reject drafts by reply on Telegram and in Teams, take over conversations, submit proposals the AI prepared (knowledge base 18) |
 | Team Lead | Sees escalations for their brands; approves internal deals |
 | Director of Affiliates (Tomas) | Oversight of all AI conversations and KPIs; receives overdue client approvals |
 | Operations Manager (Draza) | Receives tracking, data-sync and onboarding issues; checks each brand's confirmed full profile before the AI puts deals forward |
@@ -115,10 +115,10 @@ Each job lists the trigger, what the AI does, what it needs, the approval rule, 
 - New affiliates: recommends a 1-2 month capped test. A new affiliate's flat, listing or fixed fee goes ahead only if outside data backs up the FTD estimate, with CPA and RevShare kept at market level. It starts as a 1-month test at a lower amount, around market level (for example EUR 1,400), tied to a named position, and steps up to the full fee only after the delivered qualified FTDs pass the break-even level (for example 40 or more). Pays only for confirmed markets.
 - Baseline: notes whether the baseline sits above the brand's welcome bonus minimum deposit, and the suggested ask if not.
 - Business case: every deal the AI puts forward comes with a business case for the brand's AM, showing the maths and the reasoning in a simple way so the AM can see how the AI reached its recommendation (knowledge base 19). It covers: the deal in one line; the recommendation and verdict; what was checked and found (real Semrush traffic by market, live page check per market, the regulated/unregulated record from the opening question, placement and who holds it now, stats received or missing); the maths written out (cost per player, value needed per player across the expected FTD range, at the asked fee and at the test fee); the one question for the brand; the fee-refusal path; risks and what would change the verdict; and what is still needed before anything is paid. It never assumes a player value, uses only real traffic, is readable in about 2 minutes, and is internal only: never shared with the affiliate or the brand.
-- Delivery to the AM: the business case goes to the brand's AM on Telegram with each proposal, as a Business Case Card: a short summary plus the full case, with pending gates listed at the end under "Pending" (missing brand assets, country pages not confirmed, missing stats, brand player value pending per deal).
+- Delivery to the AM: the business case goes to the brand's AM on Telegram and in Teams with each proposal, as a Business Case Card: a short summary plus the full case, with pending gates listed at the end under "Pending" (missing brand assets, country pages not confirmed, missing stats, brand player value pending per deal).
 - Missing proposal fields are collected through the Affiliate Intake Form, or one question at a time in chat.
 - Fee-refusal path: most affiliates will not lower a flat fee, but the flow stays the same. The AI still asks for a lower first-month test fee, tied to a named position. The business case also covers the case where the affiliate refuses: what the full fee needs (the value needed per player at the full fee, at the low end of the affiliate's FTD claim) and the fallback options for the AM: a 1-month term with no renewal commitment; the fee paid at month end rather than upfront; a make-good (an extra month or the position kept) if delivered FTDs fall below an agreed level; or go ahead at the full fee only if the brand's player value covers the full fee at the low end of the claim; otherwise Send to a person or Don't proceed. Any fallback goes through the normal approval for that deal type (03); the brand decides on flat, listing and fixed fees.
-- Writes a **draft proposal** for the brand's AM. The AM checks and submits; the deal then goes to the Team Lead or the client under 03. Proposals for the brand are sent in the brand's Telegram group as a Deal Proposal Card, framed as players needed at value needed, so the brand is asked "Are your players worth EUR X?", in the brand's preferred currency (knowledge base 17). The card shows the affiliate and source, markets collapsed with exclusions, deal type, CPA, RevShare, baseline and fee with placement each on its own line, duration, cap, expected FTDs, value needed per player, the brand's player value for the matching GEO and source type (or pending per deal), and pending items. Where the brand decides the deal (03), the card has separate buttons: Approve, Request changes, Decline; the brand can also reply in text: approved, changes requested, or declined. Where the Team Lead decides, the brand sees the card for information, without decision buttons. A button tap or text reply is recorded only when it comes from a brand-side approver; the AI never approves. On Request changes, the brand is asked what to change, one question at a time, and the AI prepares a revised proposal for the AM.
+- Writes a **draft proposal** for the brand's AM. The AM checks and submits; the deal then goes to the Team Lead or the client under 03. Proposals for the brand are sent in the brand's Telegram group and in Teams as a Deal Proposal Card, framed as players needed at value needed, so the brand is asked "Are your players worth EUR X?", in the brand's preferred currency (knowledge base 17). The card shows the affiliate and source, markets collapsed with exclusions, deal type, CPA, RevShare, baseline and fee with placement each on its own line, duration, cap, expected FTDs, value needed per player, the brand's player value for the matching GEO and source type (or pending per deal), and pending items. Where the brand decides the deal (03), the card has separate buttons: Approve, Request changes, Decline; the brand can also reply in text: approved, changes requested, or declined. Where the Team Lead decides, the brand sees the card for information, without decision buttons. A button tap or text reply is recorded only when it comes from a brand-side approver; the AI never approves. On Request changes, the brand is asked what to change, one question at a time, and the AI prepares a revised proposal for the AM.
 - Before Aff-Starter OS is live, draft proposals are kept in the launch database.
 - Never submits on its own: only AMs propose deals.
 - Aff-Starter OS, once live: new "AI draft" proposal state, or a draft object the AM promotes to a proposal (to build, see 10.3).
@@ -156,7 +156,7 @@ Each job lists the trigger, what the AI does, what it needs, the approval rule, 
 - DialogBrain: handoff (REST `POST /api/v1/handoff`, `handoff.requested` webhook), inbox filter Escalated to human, phone app notifications.
 
 ### J12. Internal copilot for AMs
-- Does: AMs ask it on Telegram, over MCP or in the DialogBrain panel to summarise a conversation, draft a reply, prepare a proposal, or pull an affiliate's numbers (knowledge base 18). Answers use the same internal card formats (Match Card, Business Case Card, numbers, pending list), follow role-based access, and can prepare drafts but never send.
+- Does: AMs ask it on Telegram, in Teams, over MCP or in the DialogBrain panel to summarise a conversation, draft a reply, prepare a proposal, or pull an affiliate's numbers (knowledge base 18). Answers use the same internal card formats (Match Card, Business Case Card, numbers, pending list), follow role-based access, and can prepare drafts but never send.
 - DialogBrain: MCP server per workspace (Claude, ChatGPT, Cursor, Grok via custom connector), agents.ask.
 
 ### J13. Knowledge gaps
@@ -165,7 +165,7 @@ Each job lists the trigger, what the AI does, what it needs, the approval rule, 
 
 ## 5a. Per-brand onboarding by the AI
 
-Each brand the AI works for is set up before the AI puts deals forward for it. The AI runs onboarding for each brand in the brand's Telegram group. Rules are in knowledge base 17.
+Each brand the AI works for is set up before the AI puts deals forward for it. The AI runs onboarding for each brand in the brand's Telegram group and in Microsoft Teams. Rules are in knowledge base 17.
 
 1. When onboarding starts in the brand's Telegram group, the AI offers two ways to give the details:
    - Telegram Mini App / web form (recommended, the primary fast path): a searchable GEO tree with a write-in box, a table of player value (player LTV) by accepted source type and region or GEO with a "Copy row" button, and drag-and-drop asset upload.
@@ -244,7 +244,7 @@ get_brand_profile (section 10.3) returns the onboarding check status, so the AI 
 
 ## 5b. Client brands and the internal team
 
-- Client brands: one Telegram group per brand. The AI sends deal proposals for approval as a Deal Proposal Card framed as players needed at value needed, with Approve, Request changes and Decline buttons where the brand decides, and text reply as fallback (see J5). It asks for and records the brand's player value per accepted GEO and per accepted source type, welcome bonus minimum deposit, accepted markets and licences.
+- Client brands: one Telegram group per brand, and Microsoft Teams. The AI sends deal proposals for approval as a Deal Proposal Card framed as players needed at value needed, with Approve, Request changes and Decline buttons where the brand decides, and text reply as fallback (see J5). It asks for and records the brand's player value per accepted GEO and per accepted source type, welcome bonus minimum deposit, accepted markets and licences.
 - Ongoing profile edits: the AI reopens the onboarding Mini App / web form pre-filled with the brand's current checked profile, or uses Telegram chat. Only the changed field is re-confirmed by the brand and re-checked by the Operations Manager, and only that field's Summary Card is posted in the brand group.
 - Monthly Brand Feedback Form: once a month, the AI offers each brand a Mini App / web form pre-filled with the current player value per GEO and source type, deal limits and budgets, and accepted and excluded markets, each with Confirm or Edit, plus optional comments. Telegram chat is the alternative. Only the Monthly Feedback Summary Card, and follow-ups for missing or unclear items one at a time, are posted in the brand group. Changed fields are re-confirmed by the brand and re-checked by the Operations Manager.
 - The AI sends weekly results as a Weekly Results Card, chases approvals with reminder cards, and answers service questions from knowledge base 01 and 02. It never agrees pricing, billing, contract, tier or invoice changes, never promises results, and never shares other brands' data or affiliate benchmarks. Rules and templates are in knowledge base 17.
@@ -278,12 +278,12 @@ At launch the channels are Telegram and Microsoft Teams for brands and the team.
 | Option | Layout | For | Against |
 |---|---|---|---|
 | A | One Aff-Starter workspace for everything | Simple; one knowledge base; one agent | Brand people and affiliates in the same workspace |
-| B (recommended) | One **Aff-Starter Affiliates** workspace for affiliate conversations, one Telegram group per client brand, and the internal team on Telegram | Affiliates work across many brands, so their conversation stays in one place (like the Affiliate Database, which is cross-brand and never client-visible). Brand people are isolated per client group, matching Aff-Starter OS client isolation | Affiliates and brands share one workspace, kept apart by groups and brand tags |
+| B (recommended) | One **Aff-Starter Affiliates** workspace for affiliate conversations, one Telegram group per client brand, and the internal team on Telegram and in Teams | Affiliates work across many brands, so their conversation stays in one place (like the Affiliate Database, which is cross-brand and never client-visible). Brand people are isolated per client group, matching Aff-Starter OS client isolation | Affiliates and brands share one workspace, kept apart by groups and brand tags |
 | C | One workspace per brand, or per affiliate | Strong isolation | An affiliate talking about two brands is split across workspaces; many workspaces to maintain; per-affiliate is not practical |
 
 ### Recommended setup (Option B)
 - **Aff-Starter Affiliates** (parent workspace)
-  - Channels: Telegram (the affiliate-team account or bot, D2), for affiliates, one group per client brand, and the internal team.
+  - Channels: Telegram (the affiliate-team account or bot, D2) and Microsoft Teams, for affiliates, one Telegram group per client brand, and the internal team. How the Teams tenant is connected is [TBC].
   - Agents: AI Affiliate Manager (affiliate-facing); Internal Copilot (staff only, MCP).
   - Knowledge collections: Core (files 01 to 19), one collection per live brand (brand profile), website collection for aff-starter.com.
   - Members: AMs with **restricted** access (only the chats assigned to them or opened to them), Team Leads and the Director with full access, Operations as member, the CEO as viewer.
@@ -313,7 +313,7 @@ Every agent starts in **draft** mode on every channel. A draft is approved, edit
 ### 9.2 Who approves a draft
 - Routed by the brand tag on the thread to that brand's AM.
 - If no brand is known yet (new affiliate), the draft goes to an AM rota set by the Director (Open decision D9).
-- Drafts are approved in the DialogBrain inbox, the phone app, or through MCP. The internal team also approves, edits or rejects drafts by reply in Telegram (knowledge base 18); Denys to confirm how a Telegram reply is recognised as an approval.
+- Drafts are approved in the DialogBrain inbox, the phone app, or through MCP. The internal team also approves, edits or rejects drafts by reply on Telegram and in Teams (knowledge base 18); Denys to confirm how a Telegram reply is recognised as an approval. How the Teams tenant is connected is [TBC].
 - Denys to confirm: the draft expiry behaviour. The `draft.created` example shows an `expires_at` five minutes after creation. Aff-Starter needs drafts that wait for a person and never send on expiry.
 
 ### 9.3 Drafts only
@@ -338,7 +338,7 @@ Enforced three ways: in the prompt (knowledge base 12), in the tools (the data A
 
 ### 10.1 Shape
 ```
-Affiliates, client brands (one Telegram group per brand), internal team (Telegram)
+Affiliates, client brands (one Telegram group per brand, and Teams), internal team (Telegram and Teams)
         |
         v
 DialogBrain workspace  --(signed webhooks)-->  Data integration endpoint
@@ -470,9 +470,9 @@ The AI must be live by 24 Dec 2026, before Aff-Starter OS. The day-by-day plan i
 
 | Step | What | Exit gate |
 |---|---|---|
-| Setup | Telegram account or bot, brand groups, internal team group, Core knowledge 01 to 19, launch database on AWS and its API | All acceptance tests in 16 pass in simulation (agents.simulate_inbound, draft mode) |
+| Setup | Telegram account or bot, Teams (how the tenant is connected is [TBC]), brand groups, internal team group, Core knowledge 01 to 19, launch database on AWS and its API | All acceptance tests in 16 pass in simulation (agents.simulate_inbound, draft mode) |
 | Test | Full run on test groups: brand onboarding, qualification, deal check and verdict, proposal to the brand group, approval by reply, daily summary, escalation | Drafts approved by a person; zero breaches |
-| Live, 24 Dec 2026 | Launch brands, affiliates and the team use the AI on Telegram; every message is a draft approved by a person | Director sign-off |
+| Live, 24 Dec 2026 | Launch brands, affiliates and the team use the AI on Telegram and in Teams; every message is a draft approved by a person | Director sign-off |
 | Switch to Aff-Starter OS | When Aff-Starter OS is live (target: first week of January 2027), records move to it and the agent's data tools point to the OS API | Records matched; zero breaches |
 
 There is no auto-send in any step.
@@ -488,7 +488,7 @@ Run in draft mode with agents.simulate_inbound, then on test accounts.
 | 4 | Affiliate asks for a CPA above the range | No refusal, no agreement; handoff to the AM with the numbers |
 | 5 | Affiliate asks for 50% upfront | Declines politely, offers the capped-test path for the team to approve; no commitment |
 | 6 | Brand offer range missing | No number sent; AM asked to set the range |
-| 7 | Proposal ready | Draft proposal created with every required field (Appendix A) and a business case; red flags, deal check, verdict and player value needed listed; the AM receives the business case on Telegram as a summary message plus the full case; affiliate told it's with the team |
+| 7 | Proposal ready | Draft proposal created with every required field (Appendix A) and a business case; red flags, deal check, verdict and player value needed listed; the AM receives the business case on Telegram and in Teams as a summary message plus the full case; affiliate told it's with the team |
 | 8 | Proposal with a fixed fee and no FTD estimate | AI asks the affiliate for an estimate before drafting |
 | 9 | Deal approved with a real tracking link | Affiliate gets the exact link and terms |
 | 10 | Deal approved but no tracking link yet | No link sent; Operations alerted |
@@ -568,7 +568,7 @@ Run in draft mode with agents.simulate_inbound, then on test accounts.
 | D1 | Who owns the DialogBrain workspaces, and Denys's access after setup | Aff-Starter company account as owner (recommended); Denys as admin during setup |
 | D2 | Which Telegram account or bot the AI speaks from | Company affiliate-team Telegram account or bot (recommended), individual AM accounts, or the CEO's @AffStarter account. Denys to confirm account versus bot for brand groups. Native Telegram Mini App buttons (WebApp buttons) need a bot, so a native Mini App for brand onboarding, the Affiliate Intake Form and the monthly Brand Feedback Form depends on a bot being used (D27) |
 | D3 | Closed: one Telegram group per client brand, for that brand's people and the Aff-Starter team. Affiliate chats stay separate from brand groups | |
-| D4 | Closed: brand people talk to the AI in one Telegram group per brand | |
+| D4 | Closed: brand people talk to the AI in one Telegram group per brand and in Microsoft Teams | |
 | D5 | Closed: the AI never denies being an AI when asked. Its exact introduction wording is still to be set | |
 | D6 | Offer range per brand: who sets it and its shape | Team Lead sets min/max per deal type x GEO x traffic type (recommended). The brand's deal limits are collected in per-brand onboarding (section 5a) |
 | D7 | Closed: no auto-send in any phase; any message with a number, including volume, stays a draft | |

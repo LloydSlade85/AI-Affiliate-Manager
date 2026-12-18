@@ -25,7 +25,7 @@ The live site is https://lloydslade85.github.io/AI-Affiliate-Manager/
 
 GitHub Pages publishes the `gh-pages` branch. `.github/workflows/pages.yml` builds the app. It does not publish the site while Pages is set to the `gh-pages` branch.
 
-The interface uses the Aff-Starter mark from aff-starter.com (`/img/mockup/logo.png`) and the site’s colours and type: ink `#19384c`, teal `#18aeae`, orange `#f14902`, paper `#fbfbfa`, Space Grotesk for headings, Inter for text, IBM Plex Mono for labels. Dark mode uses the same ink as the background. The public site does not publish a dark theme.
+The header uses the official white Aff-Starter wordmark. Colours and type follow the Aff-Starter site: ink `#19384c`, teal `#18aeae`, orange `#f14902`, paper `#fbfbfa`, Space Grotesk for headings, Inter for text, IBM Plex Mono for labels. Dark mode uses the same ink as the background.
 
 ## What’s inside
 

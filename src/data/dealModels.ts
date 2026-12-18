@@ -1,11 +1,10 @@
-/** The four streamer deal models from the TheHog Streamer Agency Tracker.
- * The fourth tracker row has no balance type, commitment, earning method or KPIs, so it is undefined.
+/** The four streamer deal models.
+ * The wagering based model is [TBC]: no balance type, commitment, earning method or KPIs are defined for it.
  */
 
 export type DealModel = {
   id: string
   name: string
-  trackerName: string
   balanceType: string
   minimumCommitment: string
   howEarned: string
@@ -17,7 +16,6 @@ export const DEAL_MODELS: DealModel[] = [
   {
     id: 'fee-revshare',
     name: 'Fee per stream + RevShare (NGR)',
-    trackerName: 'Fee per stream + RevShare (NGR)',
     balanceType: 'Non-withdrawable',
     minimumCommitment: 'Minimum 10 streams',
     howEarned:
@@ -27,7 +25,6 @@ export const DEAL_MODELS: DealModel[] = [
   {
     id: 'cpa-revshare',
     name: 'CPA + RevShare (NGR)',
-    trackerName: 'CPA + RevShare (NGR)',
     balanceType: 'Non-withdrawable',
     minimumCommitment: 'Minimum 10 streams',
     howEarned:
@@ -37,7 +34,6 @@ export const DEAL_MODELS: DealModel[] = [
   {
     id: 'withdrawable',
     name: 'Withdrawable balance per stream (monthly max cash-out)',
-    trackerName: 'Withdrawable balance per stream (monthly max cash-out)',
     balanceType: 'Withdrawable',
     minimumCommitment: 'None set (agree per deal)',
     howEarned:
@@ -47,7 +43,6 @@ export const DEAL_MODELS: DealModel[] = [
   {
     id: 'wagering',
     name: 'Wagering based model',
-    trackerName: 'Wagering based modal',
     balanceType: '',
     minimumCommitment: '',
     howEarned: '',

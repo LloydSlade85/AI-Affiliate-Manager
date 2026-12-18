@@ -128,7 +128,7 @@ function DealReference() {
   return (
     <div className="prose-docs">
       <h1>TheHog streamer deal models</h1>
-      <p>Four models from the Streamer Agency Tracker. The wagering based model is [TBC]: no balance type, commitment, earning method or KPIs are recorded for it. The intake form takes the streamer's own words for that model.</p>
+      <p>Four streamer deal models. The wagering based model is [TBC]: no balance type, commitment, earning method or KPIs are defined for it. The intake form takes the streamer's own words for that model.</p>
       <div className="not-prose overflow-x-auto">
         <table className="w-full border-collapse text-sm">
           <thead>
@@ -141,10 +141,10 @@ function DealReference() {
           <tbody>
             {DEAL_MODELS.map((m) => (
               <tr key={m.id}>
-                <td className="border border-[var(--line)] px-2 py-1">{m.undefinedModel ? `${m.name} (tracker: ${m.trackerName})` : m.name}</td>
-                <td className="border border-[var(--line)] px-2 py-1">{m.balanceType || 'Undefined'}</td>
-                <td className="border border-[var(--line)] px-2 py-1">{m.minimumCommitment || 'Undefined'}</td>
-                <td className="border border-[var(--line)] px-2 py-1">{m.howEarned || 'Undefined — free text on the intake form'}</td>
+                <td className="border border-[var(--line)] px-2 py-1">{m.name}</td>
+                <td className="border border-[var(--line)] px-2 py-1">{m.balanceType || '[TBC]'}</td>
+                <td className="border border-[var(--line)] px-2 py-1">{m.minimumCommitment || '[TBC]'}</td>
+                <td className="border border-[var(--line)] px-2 py-1">{m.howEarned || '[TBC]'}</td>
                 <td className="border border-[var(--line)] px-2 py-1">{m.notes || 'No KPIs recorded'}</td>
               </tr>
             ))}

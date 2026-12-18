@@ -53,7 +53,7 @@ Database type: recommendation only, Amazon RDS for PostgreSQL. Choice and setup:
 
 ## 2a. Brand onboarding before deals go forward
 
-Each launch brand is onboarded by the AI in its Telegram group before the AI puts deals forward for it.
+Each launch brand is onboarded by the AI in its Telegram group and in Teams before the AI puts deals forward for it.
 
 - When onboarding starts in the brand's Telegram group, the AI offers the Telegram Mini App / web form as the recommended primary option, with Telegram chat as the choice for brands that prefer to answer in chat. Either way, answers are saved as they come in.
 - The Mini App / web form has a searchable GEO tree with a write-in box, a table of player value (player LTV) by accepted source type and region or GEO with a "Copy row" button, and drag-and-drop asset upload. Whether DialogBrain can launch a Telegram Mini App (WebApp button) natively, or links out to a hosted web form on AWS: [TBC with Denys] (section 7).
@@ -99,21 +99,22 @@ Data for this: the brands table holds the profile sections, player values per re
 - Export brands, affiliates, sources, deals, deal checks, approvals and player values from the AWS database and load them into Aff-Starter OS. Field mapping: [TBC].
 - Point the AI's data tools from the AWS API to the Aff-Starter OS API. [TBC with Denys]
 - Keep the AWS database read-only for a period after the switch, then archive it. Length of that period: [TBC].
-- Telegram groups stay the channel for brands and the team unless decided otherwise.
+- Telegram and Teams stay the channels for brands and the team unless decided otherwise.
 
 ## 6. Timeline to live on 24 Dec 2026
 | Date | Work | Owner |
 |---|---|---|
-| Fri 18 Dec | Confirm Telegram setup (account or bot, groups), database connection options and reply-based approvals with Denys. Confirm launch brands and brand contacts | DialogBrain setup (Denys), Director of Affiliates |
-| Sat 19 Dec | Create the Telegram account or bot and connect it to DialogBrain. Create the internal group. Load knowledge base files 01-19 | DialogBrain setup (Denys) |
+| Fri 18 Dec | Confirm Telegram setup (account or bot, groups), the Teams connection (how the tenant is connected is [TBC]), database connection options and reply-based approvals with Denys. Confirm launch brands and brand contacts | DialogBrain setup (Denys), Director of Affiliates |
+| Sat 19 Dec | Create the Telegram account or bot and connect it to DialogBrain. Connect Teams for the same conversations. How the tenant is connected is [TBC]. Create the internal group. Load knowledge base files 01-19 | DialogBrain setup (Denys) |
 | Sun 20 Dec | Create the AWS database and tables. Build the API in front of it, or set up the chosen alternative. Set access and backups | Database and AWS setup |
-| Mon 21 Dec | Connect the database to the agent. Create the launch brands, ready for onboarding in their Telegram groups (section 2a) | DialogBrain setup (Denys), Operations Manager |
-| Tue 22 Dec | Create one Telegram group per launch brand and add the AI. Start onboarding each launch brand (section 2a). Test draft approval by reply with the team | Operations Manager, brand AMs |
+| Mon 21 Dec | Connect the database to the agent. Create the launch brands, ready for onboarding in their Telegram groups and in Teams (section 2a) | DialogBrain setup (Denys), Operations Manager |
+| Tue 22 Dec | Create one Telegram group per launch brand and add the AI. Start onboarding each launch brand in its Telegram group and in Teams (section 2a). Test draft approval by reply with the team | Operations Manager, brand AMs |
 | Wed 23 Dec | Full test: affiliate qualification, deal check and verdict, proposal to the brand group framed as players needed at value needed, approval, daily summary, escalation. Fix issues | Brand AMs, Team Leads, DialogBrain setup (Denys) |
 | Thu 24 Dec | Go live. Daily summary starts. Monitor drafts and approvals | Director of Affiliates, brand AMs |
 
 ## 7. Needed from Denys
 - Whether the AI uses an ordinary Telegram account or a Telegram bot, and whether it must be a group admin to read all group messages.
+- How the Microsoft Teams tenant is connected in DialogBrain. [TBC]
 - Whether Telegram group topics are supported.
 - Whether a team member can approve, edit or reject a draft by replying in Telegram.
 - Whether the DialogBrain workspace database can be an external database on AWS, or whether the AWS database should be reached through an HTTP API or MCP server.

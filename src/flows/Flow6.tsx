@@ -124,7 +124,7 @@ export function Flow6() {
               <p><b>Before anything is paid.</b> Confirmed country pages only. Sample stats are marked as sample, not a live export.</p>
             </div>
           )}
-          <PendingBlock items={['Sweden country page not confirmed', ltvMode === 'pending' ? 'Player value pending per deal' : 'Stats are sample data in this walkthrough'].filter(Boolean)} />
+          <PendingBlock items={['Sweden country page not confirmed', ltvMode === 'pending' ? 'Player value pending per deal' : 'Stats shown here are sample data'].filter(Boolean)} />
         </CardFace>
         </StaffChannel>
       </div>}

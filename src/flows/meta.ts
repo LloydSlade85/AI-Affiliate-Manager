@@ -7,7 +7,7 @@ export type FlowMeta = {
 }
 
 export const FLOWS: FlowMeta[] = [
-  { id: 'S', code: 'Launch', group: 'Standalone', title: 'Before Aff-Starter OS', summary: 'DialogBrain, Telegram, the AWS launch database, and the later switch.' },
+  { id: 'S', code: 'Launch', group: 'Standalone', title: 'Before Aff-Starter OS', summary: 'DialogBrain, Telegram, Teams, the AWS launch database, and the later switch.' },
   { id: 'T', code: 'Tests', group: 'Standalone', title: 'Acceptance tests 1–68', summary: 'Each test from the specification, with the ones that need a scene you can open.' },
   { id: '1', code: '5a', group: 'Onboarding', title: 'Brand onboarding', summary: 'Mini App and chat fallback, through the profile card Draza checks.' },
   { id: '2', code: 'J1', group: 'Affiliate journey', title: 'Inbound enquiry', summary: 'First reply with no terms, then intake, pre-checks and both summary cards.' },

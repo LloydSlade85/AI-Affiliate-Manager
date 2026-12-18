@@ -32,7 +32,7 @@ function Now() {
       <Grid title="Teams" body="A launch channel, together with Telegram. Affiliates, brand conversations, and the internal team. The same drafts and cards are used. How the Teams tenant is connected in DialogBrain is [TBC]." />
       <Grid title="Mini App or web form" body="Brand onboarding, affiliate intake, and monthly feedback. A native Telegram WebApp button versus a hosted form on AWS is [TBC] (D27). Whether submissions reach the right thread is [TBC] (D29)." />
       <Grid title="AWS launch database" body="System of record for brands, affiliates, sources, deals, checks, approvals, messages, player values, and the audit log. DialogBrain reaches it through an HTTP API or MCP, or uses its workspace database. Which one is [TBC] (D26)." />
-      <Grid title="Semrush" body="Real organic traffic by country for sites. If the lookup cannot be run, the traffic is marked not checked. This walkthrough’s traffic figures are sample data." />
+      <Grid title="Semrush" body="Real organic traffic by country for sites. If the lookup cannot be run, the traffic is marked not checked. Traffic figures shown here are sample data." />
       <div className="rounded-2xl border border-[var(--line)] p-3">
         <div className="font-semibold">Each of the 15 flows</div>
         <p className="mt-1 text-[var(--muted)]">Shows the launch-database tables it writes, on the line under the title. Nothing in those flows waits for Aff-Starter OS.</p>

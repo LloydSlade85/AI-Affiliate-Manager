@@ -14,7 +14,7 @@ export function Scenario({ id, children }: { id: string; children: React.ReactNo
         <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">Flow {flow.id} · {flow.code}</div>
         <h1 className="font-serif text-3xl leading-tight">{flow.title}</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--muted)]">{flow.summary}</p>
-        <p className="mt-2 text-xs text-[var(--brass)]">Sample data. SpinVault Casino, the affiliates and the figures in this flow are sample records for the walkthrough.</p>
+        <p className="mt-2 text-xs text-[var(--brass)]">Sample data. SpinVault Casino, the affiliates and the figures in this flow are sample records.</p>
         {SAVED[id] && (
           <p className="mt-2 max-w-3xl rounded-2xl border border-[var(--line)] bg-[var(--bg-elev)] px-3 py-2 text-xs text-[var(--muted)]">
             <span className="font-semibold text-[var(--ink)]">Launch database, until Aff-Starter OS. </span>
@@ -48,7 +48,7 @@ export function Scenario({ id, children }: { id: string; children: React.ReactNo
 
 const SAVED: Record<string, string> = {
   '1': 'Writes brands, brand_contacts, player_values, cpa_maximums, offer_ranges and pending_gates.',
-  '2': 'Writes affiliates, sources and affiliate_intake_submissions. Semrush figures are sample in this walkthrough; a lookup that cannot be run is marked not checked.',
+  '2': 'Writes affiliates, sources and affiliate_intake_submissions. Semrush figures are sample. A lookup that cannot be run is marked not checked.',
   '3': 'Writes messages_log. A reply continues as an affiliate_intake_submissions row.',
   '4': 'Reads brands and sources. It does not create a deal.',
   '5': 'Writes messages_log. A number stays a draft until the AM approves it.',

@@ -278,16 +278,14 @@ export function Flow2() {
           {DEAL_MODELS.map((m) => (
             <div key={m.id} className={`rounded-2xl border p-3 ${model === m.id ? 'border-[var(--accent)]' : 'border-[var(--line)]'}`}>
               <button className="w-full text-left" onClick={() => setModel(m.id)}>
-                <div className="flex flex-wrap gap-2 font-semibold">{m.name} {m.undefinedModel && <Pill tone="warn">Undefined</Pill>}</div>
-                {m.undefinedModel ? <p className="text-xs text-[var(--muted)]">Tracker row “{m.trackerName}” has no balance type, commitment or KPIs.</p> : (
+                <div className="flex flex-wrap gap-2 font-semibold">{m.name} {m.undefinedModel && <Pill tone="warn">[TBC]</Pill>}</div>
+                {m.undefinedModel ? <p className="text-xs text-[var(--muted)]">[TBC]. No balance type, commitment, earning method or KPIs are defined for it.</p> : (
                   <p className="text-xs text-[var(--muted)]">{m.balanceType} · {m.minimumCommitment}</p>
                 )}
               </button>
               {m.undefinedModel && (
                 <div className="mt-2 text-xs">
-                  <Pill tone="warn">[TBC]</Pill>
-                  <p className="mt-1 text-[var(--muted)]">[TBC]. No balance type, commitment, earning method or KPIs are recorded.</p>
-                  <TextArea className="mt-1" value={wagering} onChange={(e) => { setWagering(e.target.value); setModel(m.id) }} placeholder="What the streamer said, in their words" />
+                  <TextArea value={wagering} onChange={(e) => { setWagering(e.target.value); setModel(m.id) }} placeholder="What the streamer said, in their words" />
                 </div>
               )}
             </div>

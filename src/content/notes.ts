@@ -35,7 +35,7 @@ export const NOTES: Record<string, FlowNotes> = {
   },
   '1': {
     trigger: [
-      'Starts in the brand Telegram group before any deal is put forward.',
+      'Starts in the brand Telegram group or in Teams before any deal is put forward.',
       'Primary surface is the Telegram Mini App / web form. Telegram chat is the fallback: one question at a time, one message edited in place.',
       'Only the Brand Profile Summary Card, plus one-at-a-time follow-ups, is posted in the group.',
       'The website check pre-fills products, licence footer, welcome bonus minimum deposit and restricted countries. A pre-filled value is used only after Confirm.',
@@ -50,7 +50,7 @@ export const NOTES: Record<string, FlowNotes> = {
       'Standard exclusions apply automatically: no brand-bidding PPC, no incentivised, fraud, spam or bot traffic, and no misleading bonus or RTP claims.',
       '“Not sure yet” on player value is pending per deal, never a number. “Skip for now” on assets keeps deals gated.',
       'Offer ranges open about 20% below the RevShare maximum and the per-region CPA maximum.',
-      'Every amount uses the currency chosen in Step 2. Currencies are never mixed.',
+      'Every amount uses the currency chosen in Step 1. Currencies are never mixed.',
     ],
     links: [
       { label: 'KB 17 — Working with client brands', docId: 'kb-17', hash: 'onboarding-a-brand' },
@@ -75,7 +75,7 @@ export const NOTES: Record<string, FlowNotes> = {
       'A market without a confirmed country page is not paid until the page is confirmed.',
       'An unclaimed strong GEO in the traffic check is asked about. It is not added silently.',
       'New affiliates start on a 1–2 month capped test. “Send later” on proof opens a Pending gate.',
-      'Listing fee, flat fee and included exposure are separate fields. Streamers use the four tracker models. The wagering model is undefined and takes free text.',
+      'Listing fee, flat fee and included exposure are separate fields. Streamers use the four deal models. The wagering based model is [TBC] and takes the streamer’s own words.',
     ],
     links: [
       { label: 'Spec J1', docId: 'spec', hash: 'j1-inbound-affiliate-enquiry-and-qualification' },
@@ -275,7 +275,7 @@ export const NOTES: Record<string, FlowNotes> = {
   },
   '13': {
     trigger: [
-      'An AM asks on Telegram, over MCP or in the panel: match a partner, show a business case, pull weekly numbers, or list pending gates.',
+      'An AM asks on Telegram, in Teams, over MCP or in the panel: match a partner, show a business case, pull weekly numbers, or list pending gates.',
     ],
     audience: [
       'Answers use the same internal cards. Each role sees only its scope.',
@@ -283,7 +283,7 @@ export const NOTES: Record<string, FlowNotes> = {
     ],
     gates: [
       'The copilot prepares drafts and never sends them.',
-      'Numbers come from the sample records in this walkthrough. In production they are read live and never invented.',
+      'Numbers shown here are sample data. Live numbers are read from the launch database and never invented.',
     ],
     links: [
       { label: 'Spec J12', docId: 'spec', hash: 'j12-internal-copilot-for-ams' },
